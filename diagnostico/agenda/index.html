@@ -165,6 +165,12 @@ async function carregar(){
   }
   escolhido=null; render();
 }
+// 07/12: aluno sem horário que sirva → WhatsApp da Dezza com a mensagem pronta (ela marca pelo "Outro horário" do quadro)
+function pedirOutro(){
+  const n=dados&&dados.nome?String(dados.nome).trim():'';
+  const txt=`Oi, Dezza! ${n?'Sou '+n+', comprei':'Comprei'} o Diagnóstico e nenhum horário da agenda serve para mim. Pode marcar outro?`;
+  return `<a class="dezza" href="https://wa.me/5581986370023?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener"><span class="dz-av">D</span><span class="dz-tx"><small>Nenhum horário serve?</small><b>Pedir outro horário</b><em>A Dezza marca com você pelo WhatsApp</em></span><span class="dz-seta">→</span></a>`;
+}
 function blocoLivre(){
   if(!manual) return '';
   return `<div class="livre"><b>Outro horário</b><small>Só o time vê isto. Qualquer dia, das 7h às 22h (Brasília), sem bater com outro compromisso.</small>
@@ -191,7 +197,7 @@ function render(){
     return;
   }
   const slots=d.slots||[];
-  if(!slots.length && !manual){ app.innerHTML=`<h1>${trocando?'Trocar o horário':'Escolha o horário'}</h1><p class="lead">Não há horários livres nos próximos dias.</p>${dezza('Precisa marcar mesmo assim?')}`; return; }
+  if(!slots.length && !manual){ app.innerHTML=`<h1>${trocando?'Trocar o horário':'Escolha o horário'}</h1><p class="lead">Não há horários livres nos próximos dias.</p>${pedirOutro()}`; return; }
   const dias={}; slots.forEach(s=>{ (dias[fChave(s)]=dias[fChave(s)]||[]).push(s); });
   const chaves=Object.keys(dias).sort(); const vis=mostrarTudo?chaves:chaves.slice(0,6);
   app.innerHTML=`<div class="trilha" aria-label="Etapas do Diagnóstico"><div class="feito"><i></i>Questionário</div><div class="agora"><i></i>Agenda</div><div><i></i>Reunião</div><div><i></i>Plano</div></div><h1>${trocando?'Escolha o novo horário':'Escolha o dia e o horário'}${!trocando&&nome?', '+nome:''}</h1>
@@ -202,7 +208,7 @@ function render(){
   ${!mostrarTudo&&chaves.length>vis.length?`<button class="mais" type="button" id="mais">Ver mais datas</button>`:''}
   ${blocoLivre()}
   ${escolhido?`<div class="conf"><p>${esc(fDia(escolhido))}, às ${esc(fHora(escolhido))}</p><button class="btn" type="button" id="ok">${trocando?'Confirmar novo horário':'Confirmar horário'}</button></div>`:''}
-  ${trocando?`<div class="acoes"><button class="btn2" type="button" id="volta">Manter o horário atual</button></div>`:''}${dezza('Nenhum horário serve?')}`;
+  ${trocando?`<div class="acoes"><button class="btn2" type="button" id="volta">Manter o horário atual</button></div>`:''}${manual?dezza('Nenhum horário serve?'):pedirOutro()}`;
   app.querySelectorAll('.horas button').forEach(b=>b.onclick=()=>{ escolhido=b.dataset.s; livre=false; render(); const c=app.querySelector('.conf'); if(c) c.scrollIntoView({block:'nearest',behavior:'smooth'}); });
   const m=document.getElementById('mais'); if(m) m.onclick=()=>{ mostrarTudo=true; render(); };
   const v=document.getElementById('volta'); if(v) v.onclick=()=>{ trocando=false; escolhido=null; render(); };
