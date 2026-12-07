@@ -86,6 +86,13 @@ h1{font-size:clamp(26px,6.5vw,34px)!important;font-weight:800!important;letter-s
 .horas button[aria-pressed=true]{background:var(--laranja);border-color:var(--laranja);color:var(--tinta)}
 .conf{border-top:0;box-shadow:0 -8px 24px rgba(0,0,0,.06);padding-left:16px;padding-right:16px;margin:10px -16px 0}
 .conf p{font-size:16px}
+/* 07/12: outro horário (só no modo time, ?m=1) */
+.livre{margin:18px 0 10px;padding:14px 14px 16px;border:1.5px dashed rgba(10,10,10,.25);border-radius:8px}
+.livre b{display:block;font-size:15px;font-weight:800}
+.livre small{display:block;color:var(--tinta-72);font-size:13px;margin:2px 0 12px}
+.livre .lv{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.livre input{font:inherit;font-size:16px;padding:10px 12px;background:var(--creme);border:0;border-bottom:2px solid var(--tinta-12);color:var(--tinta)}
+.livre button{font:inherit;font-weight:700;font-size:15px;padding:10px 16px;background:var(--branco);border:1.5px solid var(--tinta);border-radius:8px;cursor:pointer}
 #em{height:56px;padding:0 16px;font-size:17px;background:var(--branco);border:1.5px solid rgba(10,10,10,.22);border-radius:8px}
 #em:focus{border-color:var(--laranja);box-shadow:0 0 0 3px rgba(254,119,67,.18)}
 .aj{font-size:13px;color:var(--tinta-72);margin:8px 0 0}
@@ -126,7 +133,7 @@ const manual=params.get('m')==='1';
 let email='';
 try{ email=sessionStorage.getItem('diag_agenda_email')||''; }catch(e){}
 const app=document.getElementById('app');
-let dados=null, escolhido=null, trocando=false, mostrarTudo=false;
+let dados=null, escolhido=null, trocando=false, mostrarTudo=false, livre=false;
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const TZ='America/Sao_Paulo';
 const fDia=d=>{const s=new Date(d).toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',timeZone:TZ});return s.charAt(0).toUpperCase()+s.slice(1);};
@@ -158,6 +165,18 @@ async function carregar(){
   }
   escolhido=null; render();
 }
+function blocoLivre(){
+  if(!manual) return '';
+  return `<div class="livre"><b>Outro horário</b><small>Só o time vê isto. Qualquer dia, das 7h às 22h (Brasília), sem bater com outro compromisso.</small>
+  <div class="lv"><input type="date" id="lvD" aria-label="Dia"><input type="time" id="lvH" step="900" aria-label="Hora"><button type="button" id="lvOk">Usar este horário</button></div></div>`;
+}
+function ligaLivre(){
+  const b=document.getElementById('lvOk'); if(!b) return;
+  b.onclick=()=>{ const d=document.getElementById('lvD').value, h=document.getElementById('lvH').value;
+    if(!d){ document.getElementById('lvD').focus(); return; } if(!h){ document.getElementById('lvH').focus(); return; }
+    escolhido=new Date(d+'T'+h+':00-03:00').toISOString(); livre=true; render();
+    const c=app.querySelector('.conf'); if(c) c.scrollIntoView({block:'nearest',behavior:'smooth'}); };
+}
 function render(){
   const d=dados, nome=d.nome?esc(d.nome):'';
   if(d.feita){ app.innerHTML=`<h1>A sua reunião já aconteceu${nome?', '+nome:''}</h1><p class="lead">O seu Plano de Ação por escrito chega em até 7 dias depois da reunião.</p>${dezza('Alguma dúvida?')}`; return; }
@@ -172,20 +191,25 @@ function render(){
     return;
   }
   const slots=d.slots||[];
-  if(!slots.length){ app.innerHTML=`<h1>${trocando?'Trocar o horário':'Escolha o horário'}</h1><p class="lead">Não há horários livres nos próximos dias.</p>${dezza('Precisa marcar mesmo assim?')}`; return; }
+  if(!slots.length && !manual){ app.innerHTML=`<h1>${trocando?'Trocar o horário':'Escolha o horário'}</h1><p class="lead">Não há horários livres nos próximos dias.</p>${dezza('Precisa marcar mesmo assim?')}`; return; }
   const dias={}; slots.forEach(s=>{ (dias[fChave(s)]=dias[fChave(s)]||[]).push(s); });
   const chaves=Object.keys(dias).sort(); const vis=mostrarTudo?chaves:chaves.slice(0,6);
   app.innerHTML=`<div class="trilha" aria-label="Etapas do Diagnóstico"><div class="feito"><i></i>Questionário</div><div class="agora"><i></i>Agenda</div><div><i></i>Reunião</div><div><i></i>Plano</div></div><h1>${trocando?'Escolha o novo horário':'Escolha o dia e o horário'}${!trocando&&nome?', '+nome:''}</h1>
   <p class="lead">A reunião é com o time da Dany, pelo Google Meet. Horários de Brasília.</p>
   ${vis.map(k=>{ const d0=new Date(dias[k][0]); const sem=d0.toLocaleDateString('pt-BR',{weekday:'short',timeZone:TZ}).replace('.',''); const num=d0.toLocaleDateString('pt-BR',{day:'numeric',timeZone:TZ}); const mes=d0.toLocaleDateString('pt-BR',{month:'short',timeZone:TZ}).replace('.','');
     return `<div class="dia"><div class="dt"><small>${esc(sem)}</small><b>${esc(num)}</b><em>${esc(mes)}</em></div><div class="cx"><span>${esc(fDia(dias[k][0]))}</span><div class="horas">${dias[k].map(s=>`<button type="button" data-s="${esc(s)}" aria-pressed="${escolhido===s}">${esc(fHora(s))}</button>`).join('')}</div></div></div>`; }).join('')}
+  ${!slots.length?'<p class="lead">Não há horários livres na grade nos próximos dias.</p>':''}
   ${!mostrarTudo&&chaves.length>vis.length?`<button class="mais" type="button" id="mais">Ver mais datas</button>`:''}
+  ${blocoLivre()}
   ${escolhido?`<div class="conf"><p>${esc(fDia(escolhido))}, às ${esc(fHora(escolhido))}</p><button class="btn" type="button" id="ok">${trocando?'Confirmar novo horário':'Confirmar horário'}</button></div>`:''}
   ${trocando?`<div class="acoes"><button class="btn2" type="button" id="volta">Manter o horário atual</button></div>`:''}${dezza('Nenhum horário serve?')}`;
-  app.querySelectorAll('.horas button').forEach(b=>b.onclick=()=>{ escolhido=b.dataset.s; render(); const c=app.querySelector('.conf'); if(c) c.scrollIntoView({block:'nearest',behavior:'smooth'}); });
+  app.querySelectorAll('.horas button').forEach(b=>b.onclick=()=>{ escolhido=b.dataset.s; livre=false; render(); const c=app.querySelector('.conf'); if(c) c.scrollIntoView({block:'nearest',behavior:'smooth'}); });
   const m=document.getElementById('mais'); if(m) m.onclick=()=>{ mostrarTudo=true; render(); };
   const v=document.getElementById('volta'); if(v) v.onclick=()=>{ trocando=false; escolhido=null; render(); };
   const ok=document.getElementById('ok'); if(ok) ok.onclick=marcar;
+  ligaLivre();
+  if(livre&&escolhido){ const [y,mo,dd]=fChave(escolhido).split('-'); const lD=document.getElementById('lvD'), lH=document.getElementById('lvH');
+    if(lD) lD.value=`${y}-${mo}-${dd}`; if(lH) lH.value=new Date(escolhido).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:TZ}); }
 }
 // 02/12: botão de calendário (Google Agenda) com o horário e o link do Meet
 function calLink(inicio, meet){
@@ -214,11 +238,14 @@ function obrigado(nome, inicio, meet, voltou){
 }
 async function marcar(){
   const ok=document.getElementById('ok'); ok.disabled=true; ok.textContent='Marcando…';
-  let r; try{ r=await api({a:'marcar',inicio:escolhido}); }catch(e){ r={ok:false,erro:'rede'}; }
+  let r; try{ r=await api(Object.assign({a:'marcar',inicio:escolhido}, livre?{livre:'1'}:{})); }catch(e){ r={ok:false,erro:'rede'}; }
   if(r.ok){
     app.innerHTML=obrigado(dados.nome, r.inicio, r.meet);
     scrollTo(0,0); return;
   }
+  if(livre&&(r.erro==='ocupado'||r.erro==='fora')){ ok.disabled=false; ok.textContent=trocando?'Confirmar novo horário':'Confirmar horário'; const a=document.createElement('div'); a.className='aviso';
+    a.textContent=r.erro==='fora'?'Esse horário não dá: precisa ser das 7h às 22h, pelo menos 1 hora a partir de agora e em até 30 dias.':'Esse horário bate com outro compromisso na agenda. Escolha outro.';
+    app.insertBefore(a, app.children[1]||null); scrollTo(0,0); return; }
   if(r.erro==='ocupado'){ await carregar(); const a=document.createElement('div'); a.className='aviso'; a.textContent='Esse horário acabou de ser ocupado. Escolha outro.'; app.insertBefore(a, app.children[1]||null); return; }
   if(r.erro==='questionario'){ dados.respondeu=false; render(); return; }
   ok.disabled=false; ok.textContent='Tentar de novo';
