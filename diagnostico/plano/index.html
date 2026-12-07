@@ -111,7 +111,7 @@ function render(j){
     ${cm.length?`<div class="comeco2"${j.recado?'':' style="border:0;margin:0;padding:0"'}><span class="kick">Seu primeiro passo</span>${cmTit?`<b>${esc(cmTit)}</b>`:''}<p>${esc(cmTxt)}</p><small>Para fazer até ${ate}</small></div>`:''}</div></div>`:''}
   <div class="sec3"><span class="tt">O que é seu</span><div class="ent"${j.gravacao?'':' style="grid-template-columns:1fr"'}>
     <div class="item"><span class="ico">PDF</span><b>Plano de Ação</b><small>Fica sempre disponível.</small><a class="btn" href="${pdf}"${j.doc?'':' onclick="return false"'}>${ICO} Baixar</a></div>
-    ${j.gravacao?`<div class="item${urg?' urg':''}"><span class="ico">${PLAY}</span><b>Gravação da reunião</b><small><b>Disponível por 30 dias${j.expira_em?', até '+dia(j.expira_em):''}.</b> Depois é apagada.</small>
+    ${j.gravacao?`<div class="item${urg?' urg':''}"><span class="ico">${PLAY}</span><b>Gravação da reunião</b><small><b>Disponível por 30 dias${j.expira_em?', até '+dia(j.expira_em):''}.</b> Depois sai do ar.</small>
       ${j.baixou?'<span class="ok">✓ Você já baixou</span>':''}<span class="msg" id="gmsg"></span><button class="btn" id="gbaixar" type="button">${ICO} Baixar</button></div>`:''}
   </div></div>
   <div class="sec3"><div class="convite"><b>Quer seguir com o time?</b><p>Este plano é para você executar. Se quiser fazer isso com acompanhamento, a Dezza mostra os caminhos que fazem sentido para o seu momento.</p><a class="btn" href="${DEZZA}" target="_blank" rel="noopener">Falar com a Dezza</a></div></div>

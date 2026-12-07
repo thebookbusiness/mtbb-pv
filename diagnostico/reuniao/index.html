@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap">
 <!-- 03/12/2026: página pessoal "Sua reunião" (?t=<diag_onboarding.id>, RPC diag_reuniao_abrir).
-     Um lugar só para o aluno: gravação (30 dias, depois é APAGADA de vez), botão Baixar (registra baixou_em via
+     Um lugar só para o aluno: gravação (30 dias, depois sai do ar para o aluno; 07/12: a empresa arquiva, não apaga), botão Baixar (registra baixou_em via
      diag_reuniao_baixar), Plano de Ação, avaliação pendente e Dezza. Regra dos 30 dias explicada em todo o caminho. -->
 <style>
 :root{--tinta:#0a0a0a;--t72:rgba(10,10,10,.72);--t50:rgba(10,10,10,.5);--t12:rgba(10,10,10,.12);--creme:#fffae5;--laranja:#fe7743;--branco:#fff;--verde:#25a244;--alerta:#b42318}
@@ -71,19 +71,19 @@ const dezza=t=>`<a class="dezza" href="${DEZZA}" target="_blank" rel="noopener">
 
 function blocoGravacao(j){
   if(j.expirou) return `<div class="bloco"><span class="kick">Gravação</span><h2>A gravação saiu do ar em ${dia(j.expira_em)}.</h2>
-    <div class="apagada">Como combinado, a gravação fica disponível por 30 dias depois da reunião e depois é apagada. ${j.baixou?'Você baixou a sua: ela está guardada no seu aparelho.':'O seu Plano de Ação continua aqui embaixo.'}</div></div>`;
+    <div class="apagada">Como combinado, a gravação fica disponível por 30 dias e depois sai do ar. ${j.baixou?'Você baixou a sua: ela está guardada no seu aparelho.':'O seu Plano de Ação continua aqui embaixo.'}</div></div>`;
   if(!j.gravacao){
     if(j.reuniao_em && new Date(j.reuniao_em)>new Date()) return `<div class="bloco"><span class="kick">A sua reunião</span><h2>${esc(diaLongo(j.reuniao_em))}, às ${hora(j.reuniao_em)}</h2>
       ${j.meet?`<p><a class="btn sec" href="${esc(j.meet)}" target="_blank" rel="noopener">Entrar na reunião</a></p>`:''}
-      <ul class="linha"><li>A reunião é gravada.</li><li>A gravação aparece nesta página e fica disponível por <b>30 dias</b>. Depois disso ela é apagada, então baixe para guardar.</li><li>Em até 7 dias, você recebe o seu Plano de Ação por escrito.</li></ul></div>`;
-    return `<div class="bloco"><span class="kick">Gravação</span><h2>A gravação chega aqui em breve.</h2><p>Assim que ficar pronta, você recebe um e-mail. Ela fica disponível nesta página por <b>30 dias</b> para você assistir e baixar. Depois disso é apagada.</p></div>`;
+      <ul class="linha"><li>A reunião é gravada.</li><li>A gravação aparece nesta página e fica disponível por <b>30 dias</b>. Depois disso ela sai do ar, então baixe para guardar.</li><li>Em até 7 dias, você recebe o seu Plano de Ação por escrito.</li></ul></div>`;
+    return `<div class="bloco"><span class="kick">Gravação</span><h2>A gravação chega aqui em breve.</h2><p>Assim que ficar pronta, você recebe um e-mail. Ela fica disponível nesta página por <b>30 dias</b> para você assistir e baixar. Depois disso sai do ar.</p></div>`;
   }
   // 03/12: os 30 dias contam da entrega do plano; antes disso não há data (mostra só "30 dias")
   const falta=j.expira_em?Math.max(1,Math.ceil((new Date(j.expira_em)-new Date())/86400000)):30, urg=!!j.expira_em&&falta<=7;
   return `<div class="bloco"><span class="kick">Gravação da reunião</span><h2>Assista e baixe a sua reunião.</h2>
     <div class="video"><iframe src="https://drive.google.com/file/d/${encodeURIComponent(j.gravacao)}/preview" allow="autoplay; fullscreen" allowfullscreen loading="lazy" title="Gravação da reunião"></iframe></div>
     <div class="prazo${urg?' urg':''}"><div class="dias"><b>${falta}</b><small>${falta===1?'DIA':'DIAS'}</small></div><div>
-      <p><b>${j.expira_em?'Disponível até '+dia(j.expira_em)+'.':'Disponível por 30 dias.'}</b> Depois disso a gravação é apagada e não dá para recuperar.</p>
+      <p><b>${j.expira_em?'Disponível até '+dia(j.expira_em)+'.':'Disponível por 30 dias.'}</b> Depois disso ela sai do ar e você não consegue mais baixar.</p>
       <p>Baixe agora e guarde no seu computador ou no seu Drive.</p></div></div>
     <button class="btn" id="baixar" type="button">${ICO_BAIXAR} Baixar a minha gravação</button>
     ${j.baixou?'<div class="ok">✓ Você já baixou. Pode baixar de novo se precisar.</div>':''}
