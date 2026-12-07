@@ -93,9 +93,9 @@ const app=document.getElementById('app');
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dia=d=>new Date(d).toLocaleDateString('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit'});
 const ICO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg>';
-const DEMO={nome:'Camila',reuniao:'07/10/2026',doc:'',
-  recado:'Camila, que bom ter conversado com você! O seu diferencial com a umbanda e o espiritismo é enorme, e o plano foi todo montado em cima dele. Vai na ordem e sem pressa.',
-  comeco:'Arrumar a casa antes de divulgar.\nNos próximos 30 dias, foque na Fase 1: decidir sobre a proposta da editora, corrigir as categorias na Amazon e padronizar a sinopse. Divulgação vem depois.',
+const DEMO={nome:'Helena',reuniao:'04/12/2026',doc:'',   // 07/12: exemplo fictício (antes usava uma cliente real)
+  recado:'Helena, foi muito bom conversar com você. Seu livro tem um público claro e você já tem mais caminho andado do que imagina. Estou aqui se surgir qualquer dúvida.',
+  comeco:'Arrumar a casa antes de divulgar.\nNos próximos 30 dias, foque na Fase 1: revisar a capa, atualizar a página da Amazon e organizar o perfil do Instagram. Só depois disso comece a divulgação.',
   gravacao:true,expira_em:new Date(Date.now()+24*86400000).toISOString()};
 function render(j){
   const cm=(j.comeco||'').split('\n').map(s=>s.trim()).filter(Boolean);
