@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap">
 <!-- 03/12/2026: página pessoal "Sua reunião" (?t=<diag_onboarding.id>, RPC diag_reuniao_abrir).
      Um lugar só para o aluno: gravação (30 dias, depois sai do ar para o aluno; 07/12: a empresa arquiva, não apaga), botão Baixar (registra baixou_em via
-     diag_reuniao_baixar), Plano de Ação, avaliação pendente e Dezza. Regra dos 30 dias explicada em todo o caminho. -->
+     diag_reuniao_baixar), Plano de Ação (07/12: assiste pelo YouTube não listado quando j.yt vem pronto; senão player do Drive; baixar sempre pelo Drive), avaliação pendente e Dezza. Regra dos 30 dias explicada em todo o caminho. -->
 <style>
 :root{--tinta:#0a0a0a;--t72:rgba(10,10,10,.72);--t50:rgba(10,10,10,.5);--t12:rgba(10,10,10,.12);--creme:#fffae5;--laranja:#fe7743;--branco:#fff;--verde:#25a244;--alerta:#b42318}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
@@ -81,7 +81,7 @@ function blocoGravacao(j){
   // 03/12: os 30 dias contam da entrega do plano; antes disso não há data (mostra só "30 dias")
   const falta=j.expira_em?Math.max(1,Math.ceil((new Date(j.expira_em)-new Date())/86400000)):30, urg=!!j.expira_em&&falta<=7;
   return `<div class="bloco"><span class="kick">Gravação da reunião</span><h2>Assista e baixe a sua reunião.</h2>
-    <div class="video"><iframe src="https://drive.google.com/file/d/${encodeURIComponent(j.gravacao)}/preview" allow="autoplay; fullscreen" allowfullscreen loading="lazy" title="Gravação da reunião"></iframe></div>
+    <div class="video">${j.yt?`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(j.yt)}?rel=0&modestbranding=1&playsinline=1" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen loading="lazy" title="Gravação da reunião"></iframe>`:`<iframe src="https://drive.google.com/file/d/${encodeURIComponent(j.gravacao)}/preview" allow="autoplay; fullscreen" allowfullscreen loading="lazy" title="Gravação da reunião"></iframe>`}</div>
     <div class="prazo${urg?' urg':''}"><div class="dias"><b>${falta}</b><small>${falta===1?'DIA':'DIAS'}</small></div><div>
       <p><b>${j.expira_em?'Disponível até '+dia(j.expira_em)+'.':'Disponível por 30 dias.'}</b> Depois disso ela sai do ar e você não consegue mais baixar.</p>
       <p>Baixe agora e guarde no seu computador ou no seu Drive.</p></div></div>
