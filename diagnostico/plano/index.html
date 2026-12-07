@@ -124,6 +124,9 @@ function render(j){
     catch(e){g.disabled=false;document.getElementById('gmsg').textContent='Não consegui abrir agora. Tente de novo ou fale com a Dezza.';}};
 }
 (async()=>{
+  // 07/12: prévia da Lu antes de publicar (dados vêm no #previa=, nada vai ao servidor nem à pessoa)
+  const pv=location.hash.match(/^#previa=(.+)$/);
+  if(pv){ try{ const j=JSON.parse(decodeURIComponent(pv[1])); const d=document.getElementById('demo'); if(d) d.textContent='Prévia · ainda não publicada · a pessoa não recebeu nada'; render(j); }catch(e){ app.innerHTML='<h1>Não consegui montar a prévia.</h1>'; } return; }
   if(!token){render(DEMO);return;}
   document.getElementById('demo').remove();
   try{
