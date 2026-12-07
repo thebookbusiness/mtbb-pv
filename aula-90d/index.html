@@ -103,6 +103,8 @@ h1.titulo{font-size:20px;line-height:1.35;font-weight:600;margin:14px 0 10px}
 .btn{display:inline-flex;align-items:center;justify-content:center;width:100%;font:inherit;font-size:16px;font-weight:700;color:var(--verde-esc);background:var(--verde);border:0;border-radius:99px;padding:14px 22px;cursor:pointer;text-decoration:none;text-align:center}
 .btn:hover{filter:brightness(1.06)}
 .oferta .btn{width:auto;white-space:nowrap}
+.oferta .timer{margin-top:8px;font-size:14px;color:#d4dccb}
+.oferta .timer b{display:inline-block;min-width:76px;color:#fff;font-size:17px;font-variant-numeric:tabular-nums;letter-spacing:.5px}
 .desc{margin-top:14px;background:var(--sup2);border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.6}
 .desc b{font-weight:600}
 .desc p{margin:6px 0 0;color:#dcdcdc}
@@ -243,6 +245,7 @@ h1.titulo{font-size:20px;line-height:1.35;font-weight:600;margin:14px 0 10px}
       <h3>Oferta especial para quem está nesta aula</h3>
       <p>Método The Book Business com o cashback do seu Lançamento 90D. Vale só até hoje, 23h59.</p>
       <p class="preco">De <s>R$ 1.500</s> por <b>R$ 1.200</b> · ou 12x de R$ 119,76</p>
+      <p class="timer">A oferta termina em <b data-timer>--:--:--</b></p>
     </div>
     <a class="btn" target="_blank" rel="noopener" data-oferta>Quero a Oferta Especial</a>
   </div>
@@ -316,7 +319,13 @@ function montarOferta(dia){
   var alvo=$('caixaOferta'); if(alvo.firstChild) return;
   var n=$('tplOferta').content.cloneNode(true), a=n.querySelector('[data-oferta]');a.href=linkOferta(dia);
   a.addEventListener('click',function(){umaVez('clicou');try{window.fbq&&fbq('trackCustom','SalaClicouOferta');}catch(e){}});
+  var tm=n.querySelector('[data-timer]');
   alvo.appendChild(n);alvo.hidden=false;
+  /* temporizador REAL: o cashback e a Autoridade Digital acabam às 23h59 do dia da aula (Brasília) */
+  var fim=new Date(dia+'T23:59:59-03:00').getTime();
+  function z(x){return (x<10?'0':'')+x;}
+  function tic(){var r=Math.max(0,Math.floor((fim-Date.now())/1000));tm.textContent=z(Math.floor(r/3600))+':'+z(Math.floor(r%3600/60))+':'+z(r%60);}
+  tic();setInterval(tic,1000);
 }
 
 /* ---------- capa (espera / fim) ---------- */
