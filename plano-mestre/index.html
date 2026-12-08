@@ -337,7 +337,7 @@ const ETAPAS=[
   {id:'estagio',p:'Em que ponto o seu livro está hoje?',tipo:'uma',vis:'trilha',ob:1,ops:['Ainda é uma ideia','Estou escrevendo','Terminei de escrever','Estou preparando para publicar','Publicado há menos de 1 ano','Publicado há mais de 1 ano']},
   {id:'genero',p:'O seu livro é de ficção ou de não ficção?',tipo:'uma',ob:1,ops:['Ficção','Não ficção','Ainda não sei'],opsD:['Romance, conto, fantasia, poesia, infantil.','Autoajuda, biografia, memórias, negócios, espiritualidade, técnico.','Tem um pouco dos dois, ou você está em dúvida.']},
   {id:'livro',p:'Me conta sobre o seu livro.',d:'O título (pode ser provisório) e sobre o que ele é. Escreva como se estivesse contando para uma amiga.',tipo:'longa',ob:1},
-  {id:'instagram',p:'Qual é o seu Instagram?',d:'Se não usar, pode pular.',tipo:'curta',ob:0,ph:'@seuperfil'}
+  {id:'redes',p:'Quais são as suas redes sociais?',d:'Preencha as que você usa. Se não usar nenhuma, pode pular.',tipo:'redes',ob:0}
  ]},
  {titulo:'Os próximos 6 meses',lead:'',qs:[
   {id:'objetivo',p:'Daqui a 6 meses, o que precisa ter acontecido com o seu livro para você dizer: valeu muito a pena?',tipo:'longa',ob:1},
@@ -383,6 +383,8 @@ function campo(q){
     if(q.tipo==='tel'){ const z=zapSepara(v); const box=ZAPBOX.replace(' selected','').replace(`<option value="${z.ddi}"`,`<option value="${z.ddi}" selected`);
       return box+`<input type="tel" id="${n}" value="${esc(z.ddi==='55'?mascaraTel(z.num):z.num)}" autocomplete="tel-national" inputmode="numeric" maxlength="22" enterkeyhint="next" placeholder="${z.ddi==='55'?'DDD + WhatsApp':'Número do WhatsApp'}" aria-label="WhatsApp"></span>`; }
     return `<input type="${q.tipo==='curta'?'text':q.tipo}" id="${n}" value="${esc(v)}" autocomplete="${q.id==='nome'?'name':q.id==='email'?'email':'off'}" ${extra} placeholder="${q.tipo==='email'?'seu@email.com':q.id==='nome'?'Seu nome completo':esc(q.ph||'Escreva aqui')}">`; }
+  if(q.tipo==='redes'){ const at=redesLe(v);
+    return `<div class="redes">${REDES.map((r,i)=>`<label class="rd"><span class="rn">${r.n}</span><span class="ri">${r.pre?`<em>${r.pre}</em>`:''}<input type="text" id="${n}_${i}" data-r="${r.n}" value="${esc(at[r.n]||'')}" placeholder="${r.ph}" autocapitalize="off" spellcheck="false" enterkeyhint="next"></span></label>`).join('')}</div>`; }
   if(q.tipo==='longa') return `<textarea id="${n}" placeholder="Escreva o quanto quiser">${esc(v)}</textarea>`;
   if(q.vis==='trilha'){ const si=q.ops.indexOf(v);
     return `<div class="trilhaL" role="group">${q.ops.map((o,i)=>`<button type="button" data-q="${q.id}" data-v="${esc(o)}" data-i="${i}" aria-pressed="${i===si}" class="${si>=0&&i<si?'feito':''}${i===si?' aqui':''}"><span class="no">${i+1}</span><span class="tx">${esc(o)}<em>Você está aqui</em></span></button>`).join('')}</div>`; }
@@ -390,6 +392,8 @@ function campo(q){
     return `<div class="opz ${q.tipo}" role="group">${q.ops.map((o,i)=>`<button type="button" data-q="${q.id}" data-v="${esc(o)}" aria-pressed="${sel.includes(o)}"><span class="k">${LET[i]}</span><span>${esc(o)}${q.opsD&&q.opsD[i]?`<small class="od">${esc(q.opsD[i])}</small>`:''}</span></button>`).join('')}</div>`; }
   return '';
 }
+const REDES=[{n:'Instagram',pre:'@',ph:'seuperfil'},{n:'Outras',pre:'',ph:'TikTok, YouTube, LinkedIn, site...'}];
+function redesLe(v){ const o={}; String(v||'').split(' · ').forEach(p=>{ const k=p.indexOf(': '); if(k>0){ const r=p.slice(0,k), rr=REDES.find(z=>z.n===r); let x=p.slice(k+2); if(rr&&rr.pre&&x.startsWith(rr.pre)) x=x.slice(rr.pre.length); o[r]=x; } }); return o; }
 const OFERTA=`<div class="oferta"><div class="of-t"><span>Plano Mestre 2027</span><em>6 meses</em></div>
  <ul><li><b>Diagnóstico AO VIVO individual</b> com a Luciana, e uma trilha só sua</li>
  <li><b>Um encontro AO VIVO por semana</b>, em grupo: oficina e plantão de dúvidas</li>
@@ -425,6 +429,7 @@ function ligaCampos(){
 function lerTela(){
   if(tela<0||tela>=TELAS.length) return;
   for(const q of TELAS[tela].qs){
+    if(q.tipo==='redes'){ R[q.id]=[...app.querySelectorAll('.redes input')].map(el=>{ let x=el.value.trim(); if(!x) return ''; if(el.dataset.r==='Instagram'){ x=x.replace(/^(https?:\/\/)?(www\.)?instagram\.com\//i,'').replace(/[/?].*$/,'').replace(/^@?/,'@'); } return el.dataset.r+': '+x; }).filter(Boolean).join(' · '); continue; }
     if(q.tipo==='curta'||q.tipo==='email'||q.tipo==='tel'||q.tipo==='longa'){ const el=document.getElementById('q_'+q.id); if(!el) continue;
       if(q.tipo==='tel'){ const ps=app.querySelector('.zapbox .pais'); R[q.id]=el.value.trim()?zapFinal(el.value,ps?ps.value:'55'):''; }
       else if(q.id==='instagram'){ const x=el.value.trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').replace(/[/?].*$/,'').replace(/^@?/,''); R[q.id]=x?'@'+x:''; }
@@ -465,6 +470,7 @@ function render(dir){
   app.querySelectorAll('.tela > input').forEach(el=>el.onkeydown=ev=>{ if(ev.key==='Enter'){ ev.preventDefault(); avancar(); } });
   app.querySelectorAll('.tela input,.tela textarea').forEach(el=>el.addEventListener('input',()=>{ const em=document.getElementById('erro'); if(em) em.textContent=''; }));
   if(!unica) ligaCampos();
+  const rins=[...app.querySelectorAll('.redes input')]; rins.forEach((el,i)=>el.onkeydown=ev=>{ if(ev.key==='Enter'){ ev.preventDefault(); if(rins[i+1]) rins[i+1].focus(); else avancar(); } });
 }
 function escolher(b){
   const q=TODAS.find(z=>z.id===b.dataset.q); if(!q) return;
