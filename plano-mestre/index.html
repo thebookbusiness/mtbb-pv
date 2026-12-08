@@ -319,7 +319,7 @@ textarea{min-height:110px;resize:vertical}
 const SUPA='https://jsqtpsxpaclslakafmvd.supabase.co/rest/v1/rpc/';
 const KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpzcXRwc3hwYWNsc2xha2FmbXZkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzUzMTY5NTMsImV4cCI6MjA5MDg5Mjk1M30.6f3CmgozaE3fTORF0SBSeRDzZNZ1E27tcdQ9h6tKLgc';
 const DEZZA='https://thebookbusiness.com.br/dezza';
-const PRAZO=new Date('2026-12-15T23:59:59-03:00');
+const PRAZO=new Date('2026-12-16T23:59:59-03:00');
 const params=new URLSearchParams(location.search);
 const TESTE=params.has('teste');                          // prévia: não grava nada
 const CODIGO=(params.get('c')||'').slice(0,40);           // código do link rastreado (/r/<codigo>)
@@ -510,7 +510,7 @@ function intro(){
   <div class="hero2"><div class="sel"><i></i>Pré-seleção 2027</div>
    <span class="nm">Plano</span><span class="nm b">Mestre<span class="ano">27</span></span>
    <p class="sub"><b>6 meses de acompanhamento de perto</b> para o seu livro avançar em título, capa, sinopse, lançamento e vendas.</p>
-   <div class="prazo"><span>Aplicações até terça, 15/12</span>${f?`<span class="q">${f}</span>`:''}</div></div>
+   <div class="prazo"><span>Aplicações até quarta, 16/12</span>${f?`<span class="q">${f}</span>`:''}</div></div>
   ${f?'':'<div class="fechado">As aplicações para a turma de 2027 foram encerradas.</div>'}
   <h1 class="ola">${nm?esc(nm)+', você':'Você'} está na <em>pré-seleção</em>.</h1>
   <p>Uma vez por ano, eu seleciono alguns poucos autores para um projeto especial. O de 2027 se chama Plano Mestre.</p>
@@ -536,7 +536,7 @@ function fim(){
   app.innerHTML=`<div class="tela fim2"><div class="selo" aria-hidden="true">✓</div>
   <h1 class="ok">Aplicação enviada${nm?', '+esc(nm):''}.</h1>
   <p class="lead" style="margin-bottom:22px">${nao?'Obrigada por contar com sinceridade.':'Agora é com o meu time.'}</p>
-  ${nao?`<div class="cartao"><b>Se mudar de ideia, ainda dá tempo.</b><p>As aplicações ficam abertas até terça, 15/12. É só falar com a Dezza.</p></div>`:
+  ${nao?`<div class="cartao"><b>Se mudar de ideia, ainda dá tempo.</b><p>As aplicações ficam abertas até quarta, 16/12. É só falar com a Dezza.</p></div>`:
   `<div class="trilha" aria-label="Etapas da aplicação"><div class="feito"><i></i>Aplicação</div><div class="agora"><i></i>Leitura</div><div><i></i>Conversa</div><div><i></i>Vaga</div></div>
   <div class="cartao"><b>O time vai ler a sua aplicação com atenção.</b><p>Se ela for aprovada, você recebe uma mensagem no WhatsApp <span class="zapn">${esc(zapBonito(R.whatsapp))}</span> para confirmar a sua vaga. Fique de olho.</p></div>`}
   <a class="dezza" href="${DEZZA}" target="_blank" rel="noopener"><span class="dz-av">D</span><span class="dz-tx"><small>Ficou alguma dúvida?</small><b>Fale com a Dezza, do nosso time</b><em>Responde pelo WhatsApp</em></span><span class="dz-seta">→</span></a>
