@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#0a0a0a">
+<meta name="theme-color" content="#0b1a3a">
 <title>Plano Mestre 2027 · Aplicação</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -111,7 +111,7 @@ textarea{min-height:110px;resize:vertical}
 
 /* 02/12: tela de abertura (inspirada no banner do formulário antigo) */
 .hero{background:#f3efe6;margin:0 -16px 26px;padding:30px 20px 26px;position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;right:-60px;top:-40px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(254,119,67,.18),transparent 70%)}
+.hero::after{content:"";position:absolute;right:-60px;top:-40px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(47,85,255,.18),transparent 70%)}
 .hero .t1{display:block;font-size:clamp(34px,9vw,52px);font-weight:900;letter-spacing:-.05em;line-height:.92;color:#c8102e;text-transform:uppercase}
 .hero .t2{display:block;font-size:clamp(34px,9vw,52px);font-weight:900;letter-spacing:-.05em;line-height:.92;color:#2b2b2b;text-transform:uppercase}
 .hero .t2 em{font-style:normal;color:#9a9a9a}
@@ -143,7 +143,7 @@ textarea{min-height:110px;resize:vertical}
 .zapbox .ddi-v{opacity:.7}
 .zapbox .pais{position:absolute;left:0;top:0;bottom:0;width:96px;opacity:0;cursor:pointer;font-size:16px;z-index:1}
 .grupo .fld .zapbox input{padding-left:108px}
-.zapbox .pais:focus-visible+input{box-shadow:0 0 0 3px rgba(254,119,67,.3)}
+.zapbox .pais:focus-visible+input{box-shadow:0 0 0 3px rgba(47,85,255,.3)}
 
 /* descrição curta embaixo da opção */
 .opz button:has(.od){align-items:flex-start}.opz button:has(.od)>span:last-child{font-weight:600}.opz button .od{font-weight:400}
@@ -153,13 +153,13 @@ textarea{min-height:110px;resize:vertical}
 .trilhaL{position:relative;display:grid;gap:6px;padding-left:0}
 .trilhaL::before{content:"";position:absolute;left:19px;top:24px;bottom:24px;width:2px;background:rgba(10,10,10,.12)}
 .trilhaL button{position:relative;font:inherit;text-align:left;display:flex;align-items:center;gap:14px;background:none;border:0;padding:6px 8px 6px 0;cursor:pointer;color:var(--tinta);border-radius:10px;transition:background .15s}
-.trilhaL button:hover{background:rgba(254,250,229,.8)}
+.trilhaL button:hover{background:rgba(238,242,255,.9)}
 .trilhaL .no{position:relative;z-index:1;flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:800;color:var(--tinta-72);background:var(--creme);border:2px solid rgba(10,10,10,.1);transition:transform .25s cubic-bezier(.2,.7,.2,1.4),background .2s,border-color .2s}
 .trilhaL .tx{font-size:16px;line-height:1.3}
 .trilhaL .tx em{display:none;font-style:normal;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--laranja);margin-top:3px}
 .trilhaL button.feito .no{background:var(--tinta);border-color:var(--tinta);color:var(--branco)}
 .trilhaL button.feito .tx{color:var(--tinta-72)}
-.trilhaL button.aqui .no{background:var(--laranja);border-color:var(--laranja);color:var(--tinta);transform:scale(1.12);box-shadow:0 0 0 6px rgba(254,119,67,.18)}
+.trilhaL button.aqui .no{background:var(--laranja);border-color:var(--laranja);color:var(--tinta);transform:scale(1.12);box-shadow:0 0 0 6px rgba(47,85,255,.18)}
 .trilhaL button.aqui .tx{font-weight:700}
 .trilhaL button.aqui .tx em{display:block;animation:entra .3s}
 @media (prefers-reduced-motion:reduce){.trilhaL .no{transition:none}}
@@ -179,7 +179,7 @@ textarea{min-height:110px;resize:vertical}
 .rd{display:grid;grid-template-columns:118px 1fr;align-items:center;gap:10px;background:var(--creme);padding:6px 6px 6px 14px;border-radius:8px}
 .rn{font-weight:700;font-size:14.5px}
 .ri{display:flex;align-items:center;background:var(--branco);border:1.5px solid rgba(10,10,10,.16);border-radius:7px;padding:0 12px;transition:border-color .15s,box-shadow .15s}
-.ri:focus-within{border-color:var(--laranja);box-shadow:0 0 0 3px rgba(254,119,67,.18)}
+.ri:focus-within{border-color:var(--laranja);box-shadow:0 0 0 3px rgba(47,85,255,.18)}
 .ri em{font-style:normal;color:rgba(10,10,10,.45);font-weight:600;margin-right:2px}
 .tela .ri input{border:0!important;background:transparent!important;padding:12px 0!important;font-size:16px!important;width:100%;outline:none;font:inherit}
 .versao{margin:40px 0 0;font-size:11px;color:rgba(10,10,10,.3);text-align:center}
@@ -204,7 +204,7 @@ textarea{min-height:110px;resize:vertical}
 .sl-marcas span{cursor:pointer}
 .sl.vazio .sl-marcas span{color:var(--tinta)}
 .sl input[type=range]:focus-visible{outline:none}
-.sl input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px rgba(254,119,67,.35)}
+.sl input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px rgba(47,85,255,.35)}
 .sl-marcas{display:flex;justify-content:space-between;padding:4px 6px 0;font-size:12.5px;font-weight:700;color:var(--tinta-50)}
 .sl-marcas span{width:16px;text-align:center}
 /* 02/12: país mais leve ("ficou grosseiro") */
@@ -219,7 +219,7 @@ textarea{min-height:110px;resize:vertical}
 .grupo .fld label{display:block;font-weight:700;font-size:14.5px;margin:0 0 6px}
 .grupo .fld input{width:100%;height:56px;padding:0 16px;font:inherit;font-size:17px;color:var(--tinta);background:var(--branco);border:1.5px solid rgba(10,10,10,.22);border-radius:8px;outline:none;transition:border-color .15s,box-shadow .15s}
 .grupo .fld input::placeholder{color:rgba(10,10,10,.38)}
-.grupo .fld input:focus{border-color:var(--laranja);box-shadow:0 0 0 3px rgba(254,119,67,.18)}
+.grupo .fld input:focus{border-color:var(--laranja);box-shadow:0 0 0 3px rgba(47,85,255,.18)}
 .grupo .fld.ok input{border-color:#3b8a1e}
 .grupo .fld.inv input{border-color:var(--erro)}
 .grupo .fld .aj{font-size:13px;color:var(--tinta-72);margin:7px 0 0;display:flex;gap:6px;align-items:flex-start}
@@ -230,11 +230,11 @@ textarea{min-height:110px;resize:vertical}
 /* ===== Plano Mestre 2027: peças próprias da aplicação (08/12/2026) ===== */
 .mini .r{color:#c8102e}
 .hero2{position:relative;overflow:hidden;background:var(--tinta);color:var(--creme);margin:-28px -16px 28px;padding:30px 20px 24px;isolation:isolate}
-.hero2::before{content:"";position:absolute;right:-90px;top:-110px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(254,119,67,.42),transparent 68%);z-index:-1}
+.hero2::before{content:"";position:absolute;right:-90px;top:-110px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(47,85,255,.42),transparent 68%);z-index:-1}
 .hero2::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--laranja) 0 34%,#c8102e 34% 67%,var(--creme) 67%)}
 .hero2 .sel{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--laranja);margin:0 0 16px}
-.hero2 .sel i{width:8px;height:8px;border-radius:50%;background:var(--laranja);box-shadow:0 0 0 0 rgba(254,119,67,.6);animation:pulsa 1.8s infinite}
-@keyframes pulsa{70%{box-shadow:0 0 0 9px rgba(254,119,67,0)}100%{box-shadow:0 0 0 0 rgba(254,119,67,0)}}
+.hero2 .sel i{width:8px;height:8px;border-radius:50%;background:var(--laranja);box-shadow:0 0 0 0 rgba(47,85,255,.6);animation:pulsa 1.8s infinite}
+@keyframes pulsa{70%{box-shadow:0 0 0 9px rgba(47,85,255,0)}100%{box-shadow:0 0 0 0 rgba(47,85,255,0)}}
 .hero2 .nm{display:block;font-size:clamp(50px,15vw,84px);font-weight:900;letter-spacing:-.06em;line-height:.84;text-transform:uppercase}
 .hero2 .nm.b{color:var(--laranja)}
 .hero2 .ano{display:inline-block;font-size:clamp(50px,15vw,84px);font-weight:900;letter-spacing:-.06em;line-height:.84;color:transparent;-webkit-text-stroke:1.5px rgba(255,250,229,.55);margin-left:12px}
@@ -259,7 +259,7 @@ textarea{min-height:110px;resize:vertical}
 .oferta ul{list-style:none;margin:0;padding:14px 16px 2px}
 .oferta li{position:relative;padding:0 0 8px 28px;font-size:14.5px;line-height:1.4;color:var(--tinta-72)}
 .oferta li b{color:var(--tinta)}
-.oferta li::before{content:"";position:absolute;left:0;top:2px;width:18px;height:18px;border-radius:50%;background:var(--laranja) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2 5 8.6l4.6-5' fill='none' stroke='%230a0a0a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.oferta li::before{content:"";position:absolute;left:0;top:2px;width:18px;height:18px;border-radius:50%;background:var(--laranja) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2 5 8.6l4.6-5' fill='none' stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
 .oferta .pr{border-top:1px dashed rgba(10,10,10,.2);margin:6px 16px 0;padding:14px 0 16px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .oferta .pr .x{font-size:13px;font-weight:700;color:var(--tinta-72);display:block}
 .oferta .pr .v{font-size:36px;font-weight:900;letter-spacing:-.04em;line-height:1;display:block;margin-top:2px}
@@ -276,6 +276,37 @@ textarea{min-height:110px;resize:vertical}
 .fechado{background:var(--creme);padding:18px;margin:0 0 18px;font-weight:600}
 </style>
 <link rel="stylesheet" href="../diagnostico/marca.css?v=6">
+<style>
+/* 08/12: cores próprias do Plano Mestre (o laranja é do 90D: "é importante diferenciar") */
+:root{--laranja:#2f55ff;--creme:#eef2ff;--navy:#0b1a3a}
+.mini .r{color:var(--navy)}.mini .tag{background:var(--laranja)!important}
+.hero2{background:var(--navy);color:#f3f5ff}
+.hero2::before{background:radial-gradient(circle,rgba(47,85,255,.55),transparent 68%)}
+.hero2::after{background:linear-gradient(90deg,#2f55ff 0 34%,#9fb2ff 34% 67%,#ffffff 67%)}
+.hero2 .sel{color:#9fb2ff}.hero2 .sel i{background:#9fb2ff}
+.hero2 .nm{color:#ffffff}.hero2 .nm.b{color:#7f97ff}
+.hero2 .ano{-webkit-text-stroke:1.5px rgba(159,178,255,.6)}
+.hero2 .sub{color:rgba(243,245,255,.78)}.hero2 .sub b{color:#fff}
+.prazo span{border-color:rgba(243,245,255,.3);color:#f3f5ff}
+.prazo span.q{background:#fff;border-color:#fff;color:var(--navy)}
+.btn{background:var(--laranja);color:#fff}
+.btn:hover{background:#2443d6}
+.opz button[aria-pressed=true]{background:var(--navy);border-color:var(--navy)}
+.opz button[aria-pressed=true] .k{color:#fff}
+.trilhaL button.feito .no{background:var(--navy);border-color:var(--navy)}
+.trilhaL button.aqui .no{color:#fff}
+.comb>div>span{color:#fff!important}
+.abre .comb>div.d4>span{background:var(--navy)}
+.linha li::before{border-color:var(--laranja)}
+.oferta{border-color:var(--navy)}.oferta .of-t{background:var(--navy);color:#f3f5ff}.oferta .of-t em{color:#9fb2ff}
+.oferta .pr .v{color:var(--navy)}.oferta .pr .pt{color:var(--laranja)}
+.trilha .feito i{background:var(--navy)}.trilha .agora i{background:var(--laranja)}
+.dezza:hover{border-color:var(--laranja);box-shadow:0 6px 18px rgba(47,85,255,.16)}
+.dezza .dz-tx em,.dezza .dz-seta{color:var(--laranja)}
+.barra i{background:var(--navy)}
+.trilhaL button:hover,.trilhaL button.aqui{background:rgba(238,242,255,.9)}
+.cartao{background:var(--creme)}
+</style>
 </head>
 <body class="abrindo">
 <main class="wrap">
@@ -511,7 +542,7 @@ function fim(){
 }
 function confete(){
   if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-  const box=document.createElement('div'); box.className='confete'; const cores=['#fe7743','#c8102e','#0a0a0a','#ffcc00','#fffae5'];
+  const box=document.createElement('div'); box.className='confete'; const cores=['#2f55ff','#0b1a3a','#9fb2ff','#ffffff','#dfe5ff'];
   for(let i=0;i<70;i++){ const p=document.createElement('i'); p.style.left=Math.random()*100+'%'; p.style.background=cores[i%cores.length]; p.style.animationDelay=(Math.random()*.6)+'s'; p.style.animationDuration=(2+Math.random()*1.4)+'s'; p.style.transform=`rotate(${Math.random()*180}deg)`; box.appendChild(p); }
   document.body.appendChild(box); setTimeout(()=>box.remove(),4200);
 }
