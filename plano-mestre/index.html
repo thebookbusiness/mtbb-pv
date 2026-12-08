@@ -522,7 +522,7 @@ function intro(){
   <h3>Como funciona a aplicação</h3>
   <ul class="linha"><li>Você responde algumas perguntas sobre você e o seu livro</li><li>O meu time lê cada aplicação</li><li>Se a sua for aprovada, a gente fala com você pelo WhatsApp para confirmar a sua vaga</li></ul>
   <div class="fecho"><p>Responda com calma e com sinceridade. É por aqui que eu conheço você e o seu livro.</p>
-  <p>Um abraço,</p><div class="ass-l"><img src="dany-rosto.webp" alt="" width="52" height="52"><p class="ass">Dany Sakugawa<small>Fundadora da The Book Business</small></p></div></div>
+  <p>Um abraço,</p><p class="ass">Dany Sakugawa</p></div>
   ${f?`<div class="cta"><button class="btn" id="comecar" type="button">${Object.keys(R).length?'Continuar minha aplicação':'Fazer minha aplicação'}</button><span class="salvo">As respostas ficam salvas a cada pergunta.</span></div>`:`<a class="dezza" href="${DEZZA}" target="_blank" rel="noopener"><span class="dz-av">D</span><span class="dz-tx"><small>Ficou alguma dúvida?</small><b>Fale com a Dezza, do nosso time</b><em>Responde pelo WhatsApp</em></span><span class="dz-seta">→</span></a>`}</div>`;
   const c=document.getElementById('comecar'); if(c) c.onclick=()=>{ const prim=TELAS.findIndex(T=>T.qs.some(q=>q.ob&&(Array.isArray(R[q.id])?!R[q.id].length:!String(R[q.id]||'').trim()))); ir(prim<0?TELAS.length-1:prim,1); };
 }
