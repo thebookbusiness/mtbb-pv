@@ -408,9 +408,8 @@ $('fChat').addEventListener('submit',function(ev){
   ev.preventDefault();var v=$('iChat').value.trim();if(!v||!eu)return;
   if(fase!=='aula'){$('iChat').value='';return;}
   linhaChat(primeiroNome(),v,'eu');$('iChat').value='';
-  var dig=null, tm=setTimeout(function(){dig=linhaChat('Assistente The Book Business','digitando…','eq dig');},1500);
+  /* 07/12: sem "digitando…": quando a assistente não sabe, ela não responde (e o "digitando" sumindo sem resposta ficava estranho) */
   enviar('mensagem',{texto:v}).then(function(r){
-    clearTimeout(tm);if(dig)dig.remove();
     if(r&&r.resposta) linhaChat('Assistente The Book Business',r.resposta,'eq');
   });
 });
