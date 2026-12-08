@@ -408,9 +408,17 @@ $('fChat').addEventListener('submit',function(ev){
   ev.preventDefault();var v=$('iChat').value.trim();if(!v||!eu)return;
   if(fase!=='aula'){$('iChat').value='';return;}
   linhaChat(primeiroNome(),v,'eu');$('iChat').value='';
-  /* 07/12: sem "digitando…": quando a assistente não sabe, ela não responde (e o "digitando" sumindo sem resposta ficava estranho) */
+  /* 07/12: quando a assistente não sabe, ela não responde (sem "digitando" que some sem resposta).
+     Atraso humano (cliente 07/12): a resposta aparece de 25 a 60 s depois da pergunta, conforme o tamanho,
+     com "digitando…" só nos últimos segundos. */
+  var t0=Date.now();
   enviar('mensagem',{texto:v}).then(function(r){
-    if(r&&r.resposta) linhaChat('Assistente The Book Business',r.resposta,'eq');
+    if(!(r&&r.resposta)) return;
+    var resp=r.resposta, alvo=Math.min(60e3,25e3+resp.length*150), dig=null;
+    var falta=Math.max(0,alvo-(Date.now()-t0)), digEm=Math.max(0,falta-Math.min(8e3,3e3+resp.length*25));
+    if(Q.get('rapido')==='1'&&TESTE){falta=1500;digEm=200;}   /* só para ensaio: ?teste=1&rapido=1 */
+    setTimeout(function(){dig=linhaChat('Assistente The Book Business','digitando…','eq dig');},digEm);
+    setTimeout(function(){if(dig)dig.remove();linhaChat('Assistente The Book Business',resp,'eq');},falta);
   });
 });
 
