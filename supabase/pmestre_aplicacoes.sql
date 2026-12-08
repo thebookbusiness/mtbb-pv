@@ -37,6 +37,16 @@ begin
   if coalesce(f_email, '') = '' then
     return jsonb_build_object('ok', false, 'erro', 'sem e-mail');
   end if;
+  -- aluno do Método: cruzado pela base (e-mail ou WhatsApp), não perguntado
+  if f_aluno is null then
+    f_aluno := case when exists (
+      select 1 from crm_alunos a
+      where a.produto in ('MTBB', 'MTBB Vitalício')
+        and (lower(a.email) = lower(f_email)
+             or (length(regexp_replace(coalesce(f_zap, ''), '\D', '', 'g')) >= 10
+                 and a.phone = regexp_replace(f_zap, '\D', '', 'g')))
+    ) then 'Sim (pela base)' else 'Não (pela base)' end;
+  end if;
   if v_id is not null and exists (select 1 from pmestre_aplicacoes where id = v_id) then
     update pmestre_aplicacoes set
       atualizado_em = now(), respostas = r,
