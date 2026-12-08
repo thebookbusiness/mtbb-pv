@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a0a0a">
+<title>Plano Mestre 2027 · Aplicação</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap">
+<!-- 08/12/2026: aplicação do Plano Mestre (mentoria em grupo, piloto 2027). Mesmo motor do questionário do Diagnóstico.
+     Respostas: RPC pmestre_salvar (tabela pmestre_aplicacoes). ?c=<código do link rastreado> · ?n=<primeiro nome> · ?teste = prévia sem gravar. -->
+<style>
+:root{--tinta:#0a0a0a;--tinta-72:rgba(10,10,10,.72);--tinta-50:rgba(10,10,10,.5);--tinta-12:rgba(10,10,10,.12);--creme:#fffae5;--laranja:#fe7743;--branco:#fff;--erro:#b42318}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--branco);color:var(--tinta);font-family:Montserrat,system-ui,sans-serif;font-size:16px;line-height:1.55}
+.wrap{max-width:680px;margin:0 auto;padding:28px 16px 120px}
+.topo{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.topo img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:50% 20%;background:var(--creme);flex:none}
+.topo small{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-50)}
+.topo b{font-size:15px;font-weight:700}
+.barra{height:3px;background:var(--tinta-12);margin:0 0 28px}
+.barra i{display:block;height:3px;background:var(--tinta);width:0;transition:width .3s}
+h1{font-size:clamp(30px,7vw,44px);font-weight:900;letter-spacing:-.05em;line-height:.95;text-transform:uppercase;margin:0 0 18px}
+h2{font-size:clamp(24px,5.6vw,32px);font-weight:900;letter-spacing:-.045em;line-height:1;text-transform:uppercase;margin:0 0 8px}
+.etapa-n{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-50);margin-bottom:10px}
+.intro p{margin:0 0 14px;color:var(--tinta-72)}
+.intro ol{margin:0 0 14px;padding-left:20px;color:var(--tinta-72)}
+.intro ol li{margin-bottom:8px}
+.intro b{color:var(--tinta)}
+.lead{color:var(--tinta-72);margin:0 0 26px}
+.q{padding:22px 0;border-top:1px solid var(--tinta-12)}
+.q label.t,.q .t{display:block;font-weight:700;font-size:16.5px;line-height:1.35;margin-bottom:4px}
+.q .d{font-size:14px;color:var(--tinta-50);margin-bottom:12px;white-space:pre-line}
+.q .ob{color:var(--tinta-50);font-weight:500}
+input[type=text],input[type=email],input[type=tel],textarea{width:100%;font:inherit;font-size:16px;color:var(--tinta);background:var(--creme);border:0;border-bottom:2px solid var(--tinta-12);border-radius:0;padding:12px 12px;outline:none}
+input:focus,textarea:focus{border-bottom-color:var(--tinta)}
+textarea{min-height:110px;resize:vertical}
+.ops{display:grid;gap:6px}
+.op{display:flex;gap:12px;align-items:flex-start;padding:12px;background:var(--creme);cursor:pointer;border-bottom:2px solid transparent}
+.op input{margin:3px 0 0;width:18px;height:18px;accent-color:var(--tinta);flex:none}
+.op:has(input:checked){border-bottom-color:var(--tinta)}
+.esc{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+.esc button{font:inherit;font-weight:700;font-size:15px;padding:12px 0;background:var(--creme);border:0;border-bottom:2px solid transparent;color:var(--tinta);cursor:pointer}
+.esc button[aria-pressed=true]{background:var(--tinta);color:var(--branco)}
+.esc-leg{display:flex;justify-content:space-between;font-size:12px;color:var(--tinta-50);margin-top:6px}
+.q.erro .t{color:var(--erro)}
+.q .msg-erro{display:none;color:var(--erro);font-size:13.5px;font-weight:600;margin-top:8px}
+.q.erro .msg-erro{display:block}
+.acoes{display:flex;gap:10px;align-items:center;margin-top:30px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:800;font-size:15px;letter-spacing:.02em;text-transform:uppercase;border:0;padding:16px 26px;cursor:pointer;background:var(--laranja);color:var(--tinta);text-decoration:none;display:inline-block}
+.btn[disabled]{opacity:.55;cursor:default}
+#irAgenda{background:#FFCC00;color:#111;box-shadow:0 2px 0 #111}
+#irAgenda:hover{background:#FFD83D}
+.btn2{font:inherit;font-weight:700;font-size:14px;border:0;background:none;color:var(--tinta-72);padding:16px 6px;cursor:pointer;text-decoration:underline}
+.salvo{font-size:13px;color:var(--tinta-50);margin-left:auto}
+.aviso{background:var(--creme);padding:14px 16px;font-size:14.5px;margin:0 0 22px}
+.fim p{color:var(--tinta-72);margin:0 0 14px}
+.fim .passo{border-top:1px solid var(--tinta-12);padding:18px 0}
+.fim .passo b{display:block;font-size:17px;color:var(--tinta);margin-bottom:4px}
+.esconde{display:none!important}
+@media (max-width:420px){.esc{grid-template-columns:repeat(5,1fr)}.esc-leg{display:none}.btn{width:100%;text-align:center}.salvo{margin-left:0}}
+
+/* 02/12: versão fluida: uma pergunta por tela, avanço automático nas escolhas */
+.wrap{min-height:100vh;display:flex;flex-direction:column}
+#app{flex:1}
+.nav{display:flex;align-items:center;justify-content:space-between;margin:-10px 0 18px;min-height:36px}
+.nav button{font:inherit;font-weight:700;font-size:14px;background:none;border:0;color:var(--tinta-72);cursor:pointer;padding:8px 0;display:flex;gap:6px;align-items:center}
+.nav button[hidden]{visibility:hidden}
+.cont{font-size:13px;font-weight:700;color:var(--tinta-50);font-variant-numeric:tabular-nums}
+.kick{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--laranja);margin-bottom:12px}
+.tela{animation:entra .32s cubic-bezier(.2,.7,.2,1)}
+.tela.volta{animation:entraV .32s cubic-bezier(.2,.7,.2,1)}
+@keyframes entra{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes entraV{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.tela,.tela.volta{animation:none}}
+.perg{font-size:clamp(22px,5vw,28px);font-weight:800;letter-spacing:-.02em;line-height:1.22;margin:0 0 10px;text-transform:none}
+.perg .ob{font-size:15px;font-weight:600;color:var(--tinta-50)}
+.tela .d{font-size:15px;color:var(--tinta-72);margin:0 0 20px;white-space:pre-line}
+.lead-box{background:var(--creme);padding:14px 16px;font-size:14.5px;color:var(--tinta-72);margin:0 0 22px}
+.grupo .q{border:0;padding:0 0 18px}
+.grupo .q label.t{font-size:15px}
+.tela input[type=text],.tela input[type=email],.tela input[type=tel]{font-size:19px;padding:14px 4px;background:transparent;border:0;border-bottom:2px solid var(--tinta-12)}
+.tela textarea{font-size:17px;min-height:150px;background:var(--creme);border:0;border-bottom:2px solid var(--tinta-12);padding:14px}
+.tela input:focus,.tela textarea:focus{border-bottom-color:var(--laranja)}
+.opz{display:grid;gap:8px}
+.opz button{font:inherit;font-size:16px;text-align:left;display:flex;gap:12px;align-items:center;width:100%;padding:13px 14px;background:var(--creme);border:2px solid transparent;color:var(--tinta);cursor:pointer;transition:background .15s,border-color .15s}
+.opz button:hover{border-color:var(--tinta-12)}
+.opz button .k{flex:none;width:26px;height:26px;display:grid;place-items:center;border:1.5px solid var(--tinta-50);font-size:12px;font-weight:800;color:var(--tinta-72);background:var(--branco)}
+.opz button[aria-pressed=true]{background:var(--tinta);color:var(--branco);border-color:var(--tinta)}
+.opz button[aria-pressed=true] .k{background:var(--laranja);border-color:var(--laranja);color:var(--tinta)}
+.opz.varias button .k{border-radius:4px}
+.esc2{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
+.esc2 button{font:inherit;font-weight:800;font-size:17px;padding:16px 0;background:var(--creme);border:2px solid transparent;color:var(--tinta);cursor:pointer;transition:background .15s}
+.esc2 button:hover{border-color:var(--tinta-12)}
+.esc2 button[aria-pressed=true]{background:var(--tinta);color:var(--branco)}
+.esc2-leg{display:flex;justify-content:space-between;font-size:12.5px;color:var(--tinta-50);margin-top:8px}
+.ok-linha{display:flex;align-items:center;gap:14px;margin-top:22px;flex-wrap:wrap}
+.dica{font-size:13px;color:var(--tinta-50)}
+.dica kbd{font:inherit;font-weight:700;border:1px solid var(--tinta-12);padding:1px 6px}
+.erro-msg{color:var(--erro);font-size:14px;font-weight:600;margin-top:10px;min-height:20px}
+.tela.treme{animation:treme .35s}
+@keyframes treme{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@media (max-width:520px){
+  .esc2{grid-template-columns:repeat(5,1fr)}
+  .dica{display:none}
+  .ok-linha .btn{width:100%;text-align:center}
+}
+
+/* 02/12: tela de abertura (inspirada no banner do formulário antigo) */
+.hero{background:#f3efe6;margin:0 -16px 26px;padding:30px 20px 26px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-60px;top:-40px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(254,119,67,.18),transparent 70%)}
+.hero .t1{display:block;font-size:clamp(34px,9vw,52px);font-weight:900;letter-spacing:-.05em;line-height:.92;color:#c8102e;text-transform:uppercase}
+.hero .t2{display:block;font-size:clamp(34px,9vw,52px);font-weight:900;letter-spacing:-.05em;line-height:.92;color:#2b2b2b;text-transform:uppercase}
+.hero .t2 em{font-style:normal;color:#9a9a9a}
+.hero .tag{display:inline-block;margin-top:14px;background:var(--tinta);color:var(--branco);font-size:12px;font-weight:800;letter-spacing:.1em;padding:6px 10px}
+.abre h1{font-size:clamp(24px,6vw,32px);text-transform:none;letter-spacing:-.03em;line-height:1.15;font-weight:800;margin:0 0 16px}
+.abre p{color:var(--tinta-72);margin:0 0 14px}
+.abre h3{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-50);margin:28px 0 12px}
+.comb{display:grid;gap:10px}
+.comb>div{background:var(--creme);padding:14px 16px;display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start}
+.comb>div>span{width:30px;height:30px;display:grid;place-items:center;background:var(--laranja);font-weight:900;font-size:15px}
+.comb>div>div b{display:block;color:var(--tinta);margin-bottom:3px}
+.comb>div>div p{margin:0;font-size:14.5px}
+.linha{list-style:none;margin:0;padding:0;border-left:2px solid var(--tinta-12);margin-left:6px}
+.linha li{position:relative;padding:0 0 14px 20px;color:var(--tinta-72);font-size:15px}
+.linha li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--branco);border:2px solid var(--laranja)}
+.fecho{border-top:1px solid var(--tinta-12);margin-top:22px;padding-top:18px}
+.ass{font-weight:700;color:var(--tinta)!important}
+.abrindo .topo,.abrindo .barra{display:none}
+.abrindo .mini{display:none!important}
+.cta{position:sticky;bottom:0;background:linear-gradient(transparent,var(--branco) 30%);padding:26px 0 calc(14px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+@media (max-width:520px){.cta .btn{width:100%;text-align:center}.cta .salvo{width:100%;text-align:center;margin:0}}
+
+
+/* 02/12: WhatsApp com país (igual ao cadastro da Black: bandeira + DDI, seletor invisível por cima) */
+.zapbox{position:relative;display:block}
+.zapbox .ddi{position:absolute;left:14px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:6px;font-size:16px;font-weight:600;color:var(--tinta);pointer-events:none}
+.zapbox .ddi svg{display:block;border-radius:2px}
+.zapbox .ddi-f{font-style:normal;display:flex;font-size:18px;line-height:1}
+.zapbox .ddi-v{opacity:.7}
+.zapbox .pais{position:absolute;left:0;top:0;bottom:0;width:96px;opacity:0;cursor:pointer;font-size:16px;z-index:1}
+.grupo .fld .zapbox input{padding-left:108px}
+.zapbox .pais:focus-visible+input{box-shadow:0 0 0 3px rgba(254,119,67,.3)}
+
+/* descrição curta embaixo da opção */
+.opz button:has(.od){align-items:flex-start}.opz button:has(.od)>span:last-child{font-weight:600}.opz button .od{font-weight:400}
+.opz button .od{display:block;font-size:13.5px;line-height:1.4;color:var(--tinta-72);margin-top:3px}
+.opz button[aria-pressed=true] .od{color:rgba(255,255,255,.78)}
+/* trilha do caminho do livro */
+.trilhaL{position:relative;display:grid;gap:6px;padding-left:0}
+.trilhaL::before{content:"";position:absolute;left:19px;top:24px;bottom:24px;width:2px;background:rgba(10,10,10,.12)}
+.trilhaL button{position:relative;font:inherit;text-align:left;display:flex;align-items:center;gap:14px;background:none;border:0;padding:6px 8px 6px 0;cursor:pointer;color:var(--tinta);border-radius:10px;transition:background .15s}
+.trilhaL button:hover{background:rgba(254,250,229,.8)}
+.trilhaL .no{position:relative;z-index:1;flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:800;color:var(--tinta-72);background:var(--creme);border:2px solid rgba(10,10,10,.1);transition:transform .25s cubic-bezier(.2,.7,.2,1.4),background .2s,border-color .2s}
+.trilhaL .tx{font-size:16px;line-height:1.3}
+.trilhaL .tx em{display:none;font-style:normal;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--laranja);margin-top:3px}
+.trilhaL button.feito .no{background:var(--tinta);border-color:var(--tinta);color:var(--branco)}
+.trilhaL button.feito .tx{color:var(--tinta-72)}
+.trilhaL button.aqui .no{background:var(--laranja);border-color:var(--laranja);color:var(--tinta);transform:scale(1.12);box-shadow:0 0 0 6px rgba(254,119,67,.18)}
+.trilhaL button.aqui .tx{font-weight:700}
+.trilhaL button.aqui .tx em{display:block;animation:entra .3s}
+@media (prefers-reduced-motion:reduce){.trilhaL .no{transition:none}}
+/* nota: pedido explícito */
+.pede{font-size:15px;font-weight:700;color:var(--laranja);margin:0 0 6px}
+.esc2-leg b{color:var(--tinta)}
+.esc2.cor{gap:6px}
+.esc2.cor button{border-radius:8px}
+.esc2.cor button[data-v="1"],.esc2.cor button[data-v="2"],.esc2.cor button[data-v="3"],.esc2.cor button[data-v="4"],.esc2.cor button[data-v="5"],.esc2.cor button[data-v="6"]{background:#fdeeee}
+.esc2.cor button[data-v="7"],.esc2.cor button[data-v="8"]{background:#fff4dc}
+.esc2.cor button[data-v="9"],.esc2.cor button[data-v="10"]{background:#e8f4e4}
+.esc2.cor button[aria-pressed=true]{background:var(--tinta)!important;color:var(--branco)}
+.esc2.cor{grid-template-columns:repeat(10,1fr)!important}
+@media (max-width:520px){.esc2.cor{gap:4px}.esc2.cor button{font-size:15px;padding:14px 0;border-radius:6px}}
+/* redes sociais listadas */
+.redes{display:grid;gap:8px}
+.rd{display:grid;grid-template-columns:118px 1fr;align-items:center;gap:10px;background:var(--creme);padding:6px 6px 6px 14px;border-radius:8px}
+.rn{font-weight:700;font-size:14.5px}
+.ri{display:flex;align-items:center;background:var(--branco);border:1.5px solid rgba(10,10,10,.16);border-radius:7px;padding:0 12px;transition:border-color .15s,box-shadow .15s}
+.ri:focus-within{border-color:var(--laranja);box-shadow:0 0 0 3px rgba(254,119,67,.18)}
+.ri em{font-style:normal;color:rgba(10,10,10,.45);font-weight:600;margin-right:2px}
+.tela .ri input{border:0!important;background:transparent!important;padding:12px 0!important;font-size:16px!important;width:100%;outline:none;font:inherit}
+.versao{margin:40px 0 0;font-size:11px;color:rgba(10,10,10,.3);text-align:center}
+@media (max-width:420px){.rd{grid-template-columns:1fr;gap:6px;padding:10px 10px 10px 12px}}
+/* slider de nota */
+.sl{margin:6px 0 4px}
+.sl-val{display:flex;align-items:baseline;gap:10px;margin:0 0 14px;min-height:46px}
+.sl-val b{font-size:42px;font-weight:900;line-height:1;color:var(--tinta);min-width:56px}
+.sl-val span{font-size:16px;font-weight:700;color:var(--laranja)}
+.sl.vazio .sl-val b{display:none}
+.sl.vazio .sl-val span{color:var(--tinta-50);font-weight:600}
+.sl input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;margin:0;cursor:pointer;touch-action:pan-y}
+.sl input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:99px;background:linear-gradient(90deg,var(--laranja) var(--p),rgba(10,10,10,.1) var(--p))}
+.sl input[type=range]::-moz-range-track{height:10px;border-radius:99px;background:rgba(10,10,10,.1)}
+.sl input[type=range]::-moz-range-progress{height:10px;border-radius:99px;background:var(--laranja)}
+.sl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;border-radius:50%;background:var(--tinta);border:4px solid var(--branco);box-shadow:0 2px 8px rgba(0,0,0,.25);margin-top:-11px}
+.sl input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--tinta);border:4px solid var(--branco);box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.sl.vazio input[type=range]::-webkit-slider-runnable-track{background:rgba(10,10,10,.1)}
+.sl.vazio input[type=range]::-webkit-slider-thumb{opacity:0}
+.sl.vazio input[type=range]::-moz-range-progress{background:transparent}
+.sl.vazio input[type=range]::-moz-range-thumb{opacity:0}
+.sl-marcas span{cursor:pointer}
+.sl.vazio .sl-marcas span{color:var(--tinta)}
+.sl input[type=range]:focus-visible{outline:none}
+.sl input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px rgba(254,119,67,.35)}
+.sl-marcas{display:flex;justify-content:space-between;padding:4px 6px 0;font-size:12.5px;font-weight:700;color:var(--tinta-50)}
+.sl-marcas span{width:16px;text-align:center}
+/* 02/12: país mais leve ("ficou grosseiro") */
+.zapbox .ddi{gap:7px;font-size:15px;font-weight:500;color:rgba(10,10,10,.62);height:26px;padding-right:12px;border-right:1px solid rgba(10,10,10,.14)}
+.zapbox .ddi b{font-weight:500}
+.zapbox .ddi-f svg{width:18px;height:13px;box-shadow:0 0 0 1px rgba(10,10,10,.08)}
+.zapbox .ddi-f{font-size:16px}
+.zapbox .ddi-v{opacity:.45;width:8px}
+.grupo .fld .zapbox input{font-weight:400}
+/* 02/12: campos de dados no padrão do cadastro da Black (caixa, máscara do WhatsApp, validação ao sair do campo) */
+.grupo .fld{margin:0 0 14px}
+.grupo .fld label{display:block;font-weight:700;font-size:14.5px;margin:0 0 6px}
+.grupo .fld input{width:100%;height:56px;padding:0 16px;font:inherit;font-size:17px;color:var(--tinta);background:var(--branco);border:1.5px solid rgba(10,10,10,.22);border-radius:8px;outline:none;transition:border-color .15s,box-shadow .15s}
+.grupo .fld input::placeholder{color:rgba(10,10,10,.38)}
+.grupo .fld input:focus{border-color:var(--laranja);box-shadow:0 0 0 3px rgba(254,119,67,.18)}
+.grupo .fld.ok input{border-color:#3b8a1e}
+.grupo .fld.inv input{border-color:var(--erro)}
+.grupo .fld .aj{font-size:13px;color:var(--tinta-72);margin:7px 0 0;display:flex;gap:6px;align-items:flex-start}
+.grupo .fld .aj b{color:var(--tinta)}
+.grupo .fld .ms{display:none;font-size:13px;font-weight:600;color:var(--erro);margin:6px 0 0}
+.grupo .fld.inv .ms{display:block}
+
+/* ===== Plano Mestre 2027: peças próprias da aplicação (08/12/2026) ===== */
+.mini .r{color:#c8102e}
+.hero2{position:relative;overflow:hidden;background:var(--tinta);color:var(--creme);margin:-28px -16px 28px;padding:30px 20px 24px;isolation:isolate}
+.hero2::before{content:"";position:absolute;right:-90px;top:-110px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(254,119,67,.42),transparent 68%);z-index:-1}
+.hero2::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--laranja) 0 34%,#c8102e 34% 67%,var(--creme) 67%)}
+.hero2 .sel{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--laranja);margin:0 0 16px}
+.hero2 .sel i{width:8px;height:8px;border-radius:50%;background:var(--laranja);box-shadow:0 0 0 0 rgba(254,119,67,.6);animation:pulsa 1.8s infinite}
+@keyframes pulsa{70%{box-shadow:0 0 0 9px rgba(254,119,67,0)}100%{box-shadow:0 0 0 0 rgba(254,119,67,0)}}
+.hero2 .nm{display:block;font-size:clamp(50px,15vw,84px);font-weight:900;letter-spacing:-.06em;line-height:.84;text-transform:uppercase}
+.hero2 .nm.b{color:var(--laranja)}
+.hero2 .ano{display:inline-block;font-size:clamp(50px,15vw,84px);font-weight:900;letter-spacing:-.06em;line-height:.84;color:transparent;-webkit-text-stroke:1.5px rgba(255,250,229,.55);margin-left:12px}
+.hero2 .sub{font-size:16px;line-height:1.45;color:rgba(255,250,229,.78);margin:18px 0 20px;max-width:30ch}
+.hero2 .sub b{color:var(--creme)}
+.prazo{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.prazo span{font-size:12.5px;font-weight:800;letter-spacing:.04em;padding:8px 11px;border:1.5px solid rgba(255,250,229,.32);color:var(--creme)}
+.prazo span.q{background:var(--laranja);border-color:var(--laranja);color:var(--tinta)}
+@media (min-width:713px){.hero2{margin:0 0 30px;border-radius:14px;padding:38px 34px 30px}}
+.ola{font-size:clamp(26px,6.4vw,34px)!important;font-weight:800!important;letter-spacing:-.035em!important;line-height:1.12!important;text-transform:none!important;margin:0 0 16px!important}
+.ola em{font-style:normal;color:var(--laranja);white-space:nowrap}
+.abre .comb>div>span{color:var(--tinta)}
+.abre .comb>div.d4>span{background:var(--tinta);color:var(--creme)}
+.ass-l{display:flex;align-items:center;gap:12px;margin-top:6px}
+.ass-l img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 22%;background:var(--creme);flex:none}
+.ass-l p{margin:0!important;line-height:1.3}
+.ass-l small{display:block;font-size:13px;color:var(--tinta-50);font-weight:500}
+/* cartão da oferta (tela do investimento) */
+.oferta{border:2px solid var(--tinta);margin:0 0 22px;position:relative}
+.oferta .of-t{background:var(--tinta);color:var(--creme);padding:10px 16px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;display:flex;justify-content:space-between;gap:8px}
+.oferta .of-t em{font-style:normal;color:var(--laranja)}
+.oferta ul{list-style:none;margin:0;padding:14px 16px 2px}
+.oferta li{position:relative;padding:0 0 8px 28px;font-size:14.5px;line-height:1.4;color:var(--tinta-72)}
+.oferta li b{color:var(--tinta)}
+.oferta li::before{content:"";position:absolute;left:0;top:2px;width:18px;height:18px;border-radius:50%;background:var(--laranja) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2 5 8.6l4.6-5' fill='none' stroke='%230a0a0a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.oferta .pr{border-top:1px dashed rgba(10,10,10,.2);margin:6px 16px 0;padding:14px 0 16px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.oferta .pr .x{font-size:13px;font-weight:700;color:var(--tinta-72);display:block}
+.oferta .pr .v{font-size:36px;font-weight:900;letter-spacing:-.04em;line-height:1;display:block;margin-top:2px}
+.oferta .pr .av{font-size:14px;color:var(--tinta-72);display:block;margin-top:6px}
+.oferta .pr .pt{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:var(--creme);color:#b5461c;padding:7px 10px;align-self:flex-start}
+.perg-oferta{font-size:clamp(20px,4.6vw,25px)!important}
+/* fim */
+.fim2 .cartao b{font-size:17px}
+.fim2 .zapn{white-space:nowrap;font-weight:700;color:var(--tinta)}
+.confete{position:fixed;inset:0;pointer-events:none;z-index:9;overflow:hidden}
+.confete i{position:absolute;top:-14px;width:8px;height:14px;opacity:.95;animation:cai 2.6s cubic-bezier(.3,.6,.4,1) forwards}
+@keyframes cai{to{transform:translateY(105vh) rotate(540deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.confete{display:none}.hero2 .sel i{animation:none}}
+.fechado{background:var(--creme);padding:18px;margin:0 0 18px;font-weight:600}
+</style>
+<link rel="stylesheet" href="../diagnostico/marca.css?v=6">
+</head>
+<body class="abrindo">
+<main class="wrap">
+  <div class="topo mini" aria-label="Plano Mestre 2027, aplicação"><span class="r">Plano Mestre</span><span class="p">2027</span><span class="tag">APLICAÇÃO</span></div>
+  <div class="barra" aria-hidden="true"><i id="barra"></i></div>
+  <div id="app"><p class="lead">Carregando…</p></div>
+</main>
+<script>
+(function(){
+const SUPA='https://jsqtpsxpaclslakafmvd.supabase.co/rest/v1/rpc/';
+const KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpzcXRwc3hwYWNsc2xha2FmbXZkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzUzMTY5NTMsImV4cCI6MjA5MDg5Mjk1M30.6f3CmgozaE3fTORF0SBSeRDzZNZ1E27tcdQ9h6tKLgc';
+const DEZZA='https://thebookbusiness.com.br/dezza';
+const PRAZO=new Date('2026-12-15T23:59:59-03:00');
+const params=new URLSearchParams(location.search);
+const TESTE=params.has('teste');                          // prévia: não grava nada
+const CODIGO=(params.get('c')||'').slice(0,40);           // código do link rastreado (/r/<codigo>)
+const SRC=(params.get('src')||params.get('utm_source')||'').slice(0,60);
+const NOME_URL=(params.get('n')||'').trim().split(/\s+/)[0].slice(0,30);
+let aid=null;                                             // id da aplicação no banco
+// 08/12/2026: aplicação do Plano Mestre (substitui o Google Forms de 2024).
+const ETAPAS=[
+ {titulo:'Você',lead:'',qs:[
+  {id:'nome',p:'Seu nome completo',tipo:'curta',ob:1},
+  {id:'email',p:'E-mail',tipo:'email',ob:1},
+  {id:'whatsapp',p:'WhatsApp com DDD',tipo:'tel',ob:1},
+  {id:'aluno',p:'Você já é aluno do Método The Book Business?',tipo:'uma',ob:1,ops:['Sim, sou aluno','Ainda não']}
+ ]},
+ {titulo:'O seu livro',lead:'',qs:[
+  {id:'estagio',p:'Em que ponto o seu livro está hoje?',tipo:'uma',vis:'trilha',ob:1,ops:['Ainda é uma ideia','Estou escrevendo','Terminei de escrever','Estou preparando para publicar','Publicado há menos de 1 ano','Publicado há mais de 1 ano']},
+  {id:'genero',p:'O seu livro é de ficção ou de não ficção?',tipo:'uma',ob:1,ops:['Ficção','Não ficção','Ainda não sei'],opsD:['Romance, conto, fantasia, poesia, infantil.','Autoajuda, biografia, memórias, negócios, espiritualidade, técnico.','Tem um pouco dos dois, ou você está em dúvida.']},
+  {id:'livro',p:'Me conta sobre o seu livro.',d:'O título (pode ser provisório) e sobre o que ele é. Escreva como se estivesse contando para uma amiga.',tipo:'longa',ob:1},
+  {id:'instagram',p:'Qual é o seu Instagram?',d:'Se não usar, pode pular.',tipo:'curta',ob:0,ph:'@seuperfil'}
+ ]},
+ {titulo:'Os próximos 6 meses',lead:'',qs:[
+  {id:'objetivo',p:'Daqui a 6 meses, o que precisa ter acontecido com o seu livro para você dizer: valeu muito a pena?',tipo:'longa',ob:1},
+  {id:'trava',p:'Hoje, o que mais segura o seu livro?',d:'Marque tudo que for verdade.',tipo:'varias',ob:1,ops:['Não sei qual é o próximo passo','Começo e paro, falta constância','Falta tempo','Não sei divulgar','Fico sem graça de vender','Ainda tenho pouco público','Outra coisa']},
+  {id:'por_que_agora',p:'Por que agora?',d:'O que mudou, ou está para mudar, que faz deste o momento do seu livro?',tipo:'longa',ob:1}
+ ]},
+ {titulo:'A sua vaga',lead:'',qs:[
+  {id:'encontros',p:'Os encontros AO VIVO em grupo são semanais. Você consegue reservar esse momento toda semana?',tipo:'uma',ob:1,ops:['Sim, vou reservar','Depende do dia e do horário','Agora não consigo']},
+  {id:'investimento',p:'Se você for selecionado, como prefere fazer a sua inscrição?',tipo:'uma',ob:1,oferta:1,ops:['Em 6x de R$ 697','À vista, R$ 3.500','Quero, mas preciso conversar sobre o pagamento','Não é para mim neste momento']},
+  {id:'horario',p:'Qual o melhor horário para o time falar com você?',d:'A conversa é pelo WhatsApp.',tipo:'uma',ob:1,ops:['Manhã','Tarde','Noite','Qualquer horário']},
+  {id:'algo_mais',p:'Tem algo que eu preciso saber e que não perguntei?',tipo:'longa',ob:0}
+ ]}
+];
+const TODAS=ETAPAS.flatMap(e=>e.qs);
+let R={}, enviado=false;
+const app=document.getElementById('app'), barra=document.getElementById('barra');
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const primeiro=()=>{ const n=String(R.nome||'').trim().split(/\s+/)[0]||NOME_URL; return n?n.charAt(0).toUpperCase()+n.slice(1).toLowerCase():''; };
+async function rpc(fn,body){
+  if(TESTE) return {ok:true,id:'teste'};                  // stub ANTES do fetch: na prévia nada sai daqui
+  const r=await fetch(SUPA+fn,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(!r.ok) throw new Error('HTTP '+r.status); return r.json();
+}
+function lista(){ return TODAS.map(q=>({id:q.id,p:q.p,r:Array.isArray(R[q.id])?R[q.id].join('; '):(R[q.id]||'')})); }
+function leLocal(){ try{return JSON.parse(localStorage.getItem('pm_aplic')||'null');}catch(e){return null;} }
+function guardaLocal(){ try{localStorage.setItem('pm_aplic',JSON.stringify({R,tela,aid,enviado}));}catch(e){} }
+async function salvar(enviar){
+  if(!R.email&&!enviar) return null;                      // só começa a gravar depois dos dados de contato
+  guardaLocal();
+  const j=await rpc('pmestre_salvar',{p_id:aid,p_respostas:lista(),p_enviar:!!enviar,p_codigo:CODIGO||null,p_src:SRC||null});
+  if(j&&j.ok&&j.id&&!aid){ aid=j.id; guardaLocal(); }
+  return j;
+}
+const TELAS=[];
+ETAPAS.forEach((e,ei)=>{ if(ei===0){ TELAS.push({ei,qs:e.qs.slice(0,3)}); e.qs.slice(3).forEach(q=>TELAS.push({ei,qs:[q]})); }
+  else e.qs.forEach((q,k)=>TELAS.push({ei,qs:[q],lead:k===0?e.lead:''})); });
+let tela=-1, indo=false;
+const LET='ABCDEFGHIJ';
+function campo(q){
+  const v=R[q.id], n='q_'+q.id;
+  if(q.tipo==='curta'||q.tipo==='email'||q.tipo==='tel'){
+    const extra=q.tipo==='email'?'inputmode="email" autocapitalize="off" spellcheck="false" enterkeyhint="next"':q.id==='nome'?'autocapitalize="words" enterkeyhint="next"':'autocapitalize="off" spellcheck="false" enterkeyhint="next"';
+    if(q.tipo==='tel'){ const z=zapSepara(v); const box=ZAPBOX.replace(' selected','').replace(`<option value="${z.ddi}"`,`<option value="${z.ddi}" selected`);
+      return box+`<input type="tel" id="${n}" value="${esc(z.ddi==='55'?mascaraTel(z.num):z.num)}" autocomplete="tel-national" inputmode="numeric" maxlength="22" enterkeyhint="next" placeholder="${z.ddi==='55'?'DDD + WhatsApp':'Número do WhatsApp'}" aria-label="WhatsApp"></span>`; }
+    return `<input type="${q.tipo==='curta'?'text':q.tipo}" id="${n}" value="${esc(v)}" autocomplete="${q.id==='nome'?'name':q.id==='email'?'email':'off'}" ${extra} placeholder="${q.tipo==='email'?'seu@email.com':q.id==='nome'?'Seu nome completo':esc(q.ph||'Escreva aqui')}">`; }
+  if(q.tipo==='longa') return `<textarea id="${n}" placeholder="Escreva o quanto quiser">${esc(v)}</textarea>`;
+  if(q.vis==='trilha'){ const si=q.ops.indexOf(v);
+    return `<div class="trilhaL" role="group">${q.ops.map((o,i)=>`<button type="button" data-q="${q.id}" data-v="${esc(o)}" data-i="${i}" aria-pressed="${i===si}" class="${si>=0&&i<si?'feito':''}${i===si?' aqui':''}"><span class="no">${i+1}</span><span class="tx">${esc(o)}<em>Você está aqui</em></span></button>`).join('')}</div>`; }
+  if(q.tipo==='uma'||q.tipo==='varias'){ const sel=Array.isArray(v)?v:(v?[v]:[]);
+    return `<div class="opz ${q.tipo}" role="group">${q.ops.map((o,i)=>`<button type="button" data-q="${q.id}" data-v="${esc(o)}" aria-pressed="${sel.includes(o)}"><span class="k">${LET[i]}</span><span>${esc(o)}${q.opsD&&q.opsD[i]?`<small class="od">${esc(q.opsD[i])}</small>`:''}</span></button>`).join('')}</div>`; }
+  return '';
+}
+const OFERTA=`<div class="oferta"><div class="of-t"><span>Plano Mestre 2027</span><em>6 meses</em></div>
+ <ul><li><b>Diagnóstico AO VIVO individual</b> com a Luciana, e uma trilha só sua</li>
+ <li><b>Um encontro AO VIVO por semana</b>, em grupo: oficina e plantão de dúvidas</li>
+ <li><b>As suas práticas corrigidas</b> pelo time, com o próximo passo</li>
+ <li><b>O Método The Book Business completo</b></li></ul>
+ <div class="pr"><div><span class="x">6x de</span><span class="v">R$ 697</span><span class="av">ou R$ 3.500 à vista</span></div><span class="pt">Valor de primeira turma</span></div></div>`;
+const ZAPBOX=`<span class="zapbox"><span class="ddi" aria-hidden="true"><i class="ddi-f"><svg viewBox="0 0 20 14" width="20" height="14"><rect width="20" height="14" rx="2" fill="#229e45"/><path d="M10 1.6 18.2 7 10 12.4 1.8 7z" fill="#f8e509"/><circle cx="10" cy="7" r="3.1" fill="#2b49a3"/></svg></i><b>+55</b><svg class="ddi-v" viewBox="0 0 10 6" width="9" height="6"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span><select class="pais" name="pais" aria-label="País do WhatsApp"><option value="55" data-p="BR" selected>🇧🇷 Brasil (+55)</option><option value="351" data-p="PT">🇵🇹 Portugal (+351)</option><option value="1" data-p="US">🇺🇸 Estados Unidos (+1)</option><option value="81" data-p="JP">🇯🇵 Japão (+81)</option><option value="44" data-p="GB">🇬🇧 Reino Unido (+44)</option><option value="353" data-p="IE">🇮🇪 Irlanda (+353)</option><option value="34" data-p="ES">🇪🇸 Espanha (+34)</option><option value="39" data-p="IT">🇮🇹 Itália (+39)</option><option value="33" data-p="FR">🇫🇷 França (+33)</option><option value="49" data-p="DE">🇩🇪 Alemanha (+49)</option><option value="41" data-p="CH">🇨🇭 Suíça (+41)</option><option value="31" data-p="NL">🇳🇱 Holanda (+31)</option><option value="32" data-p="BE">🇧🇪 Bélgica (+32)</option><option value="1" data-p="CA">🇨🇦 Canadá (+1)</option><option value="61" data-p="AU">🇦🇺 Austrália (+61)</option><option value="54" data-p="AR">🇦🇷 Argentina (+54)</option><option value="595" data-p="PY">🇵🇾 Paraguai (+595)</option><option value="598" data-p="UY">🇺🇾 Uruguai (+598)</option><option value="56" data-p="CL">🇨🇱 Chile (+56)</option><option value="52" data-p="MX">🇲🇽 México (+52)</option><option value="244" data-p="AO">🇦🇴 Angola (+244)</option><option value="258" data-p="MZ">🇲🇿 Moçambique (+258)</option><option value="238" data-p="CV">🇨🇻 Cabo Verde (+238)</option></select>`;
+const DDDS='11 12 13 14 15 16 17 18 19 21 22 24 27 28 31 32 33 34 35 37 38 41 42 43 44 45 46 47 48 49 51 53 54 55 61 62 63 64 65 66 67 68 69 71 73 74 75 77 79 81 82 83 84 85 86 87 88 89 91 92 93 94 95 96 97 98 99';
+// igual ao cadastro da Black: decide pelo número de dígitos (DDD 55 existe); fora do Brasil só dígitos
+function zapDig(v,ddi){ if(ddi&&ddi!=='55'){ let x=String(v||'').replace(/\D/g,'').replace(/^0+/,''); if(x.indexOf(ddi)===0&&x.length>ddi.length+7) x=x.slice(ddi.length); return x.slice(0,14); }
+  let d=String(v||'').replace(/\D/g,'').replace(/^0+/,''); if((d.length===12||d.length===13)&&d.slice(0,2)==='55') d=d.slice(2); return d.slice(0,11); }
+function zapFinal(v,ddi){ if(ddi&&ddi!=='55') return '+'+ddi+zapDig(v,ddi); let d=zapDig(v); if(d.length===10&&/[6-9]/.test(d.charAt(2))) d=d.slice(0,2)+'9'+d.slice(2); return d; }
+function zapOk(d){ if(d.charAt(0)==='+') return d.length>=9&&d.length<=17; return DDDS.indexOf(d.slice(0,2))>=0&&(d.length===10||(d.length===11&&d.charAt(2)==='9')); }
+function zapSepara(v){ v=String(v||''); if(v.charAt(0)==='+'){ const ops=[...ZAPBOX.matchAll(/value="(\d+)"/g)].map(m=>m[1]).sort((a,b)=>b.length-a.length); const dd=v.replace(/\D/g,''); const ddi=ops.find(o=>o!=='55'&&dd.indexOf(o)===0)||'55'; return {ddi,num:ddi==='55'?dd:dd.slice(ddi.length)}; } return {ddi:'55',num:v}; }
+function mascaraTel(v){ let d=String(v||'').replace(/\D/g,''); if(d.length>11&&d.startsWith('55')) d=d.slice(2); d=d.slice(0,11); let o=d;
+  if(d.length>2) o='('+d.slice(0,2)+') '+d.slice(2); if(d.length>7) o='('+d.slice(0,2)+') '+d.slice(2,d.length-4)+'-'+d.slice(-4); return o; }
+const REGRA={ nome:v=>v.trim().length>=3, email:v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()), whatsapp:v=>zapOk(zapFinal(v,(app.querySelector('.zapbox .pais')||{}).value||'55')) };
+function ligaCampos(){
+  app.querySelectorAll('.grupo .fld').forEach(box=>{ const f=box.dataset.f, el=box.querySelector('input'); if(!el||!REGRA[f]) return;
+    const checa=()=>{ const ok=REGRA[f](el.value); box.classList.toggle('inv',!ok); box.classList.toggle('ok',ok); return ok; };
+    if(f==='whatsapp'){ const pais=box.querySelector('.pais'), ddiTxt=box.querySelector('.ddi b'), ddiF=box.querySelector('.ddi-f'), FL=ddiF.innerHTML;
+      const mostra=()=>{ const o=pais.options[pais.selectedIndex], br=pais.value==='55'; ddiTxt.textContent='+'+pais.value; ddiF.innerHTML=br?FL:o.textContent.split(' ')[0]; el.placeholder=br?'DDD + WhatsApp':'Número do WhatsApp'; const dd=box.querySelector('.ddi'); el.style.paddingLeft=(dd.offsetLeft+dd.offsetWidth+12)+'px'; };
+      pais.addEventListener('change',()=>{ mostra(); el.dispatchEvent(new Event('input')); if(el.value) checa(); el.focus(); }); mostra();
+      el.addEventListener('input',()=>{ const d=zapDig(el.value,pais.value); el.value=pais.value==='55'?mascaraTel(d):d; if(box.classList.contains('inv')) checa(); }); }
+    else el.addEventListener('input',()=>{ if(box.classList.contains('inv')) checa(); });
+    el.addEventListener('blur',()=>{ if(el.value) checa(); });
+    if(el.value) box.classList.toggle('ok',REGRA[f](el.value));
+  });
+  const ins=[...app.querySelectorAll('.grupo .fld input')];
+  ins.forEach((el,i)=>el.onkeydown=ev=>{ if(ev.key==='Enter'){ ev.preventDefault(); if(ins[i+1]) ins[i+1].focus(); else avancar(); } });
+}
+
+function lerTela(){
+  if(tela<0||tela>=TELAS.length) return;
+  for(const q of TELAS[tela].qs){
+    if(q.tipo==='curta'||q.tipo==='email'||q.tipo==='tel'||q.tipo==='longa'){ const el=document.getElementById('q_'+q.id); if(!el) continue;
+      if(q.tipo==='tel'){ const ps=app.querySelector('.zapbox .pais'); R[q.id]=el.value.trim()?zapFinal(el.value,ps?ps.value:'55'):''; }
+      else if(q.id==='instagram'){ const x=el.value.trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').replace(/[/?].*$/,'').replace(/^@?/,''); R[q.id]=x?'@'+x:''; }
+      else R[q.id]=el.value.trim(); } }
+}
+function validarTela(){
+  for(const q of TELAS[tela].qs){ const v=R[q.id]; let ok=!q.ob||(Array.isArray(v)?v.length>0:String(v||'').trim()!=='');
+    let msg=q.tipo==='longa'?'Escreva a sua resposta para continuar.':'Escolha uma opção para continuar.';
+    if(q.tipo==='varias'&&!ok) msg='Marque pelo menos uma opção.';
+    if(ok&&q.tipo==='email'&&v&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){ ok=false; }
+    if(ok&&q.tipo==='tel'&&v&&!zapOk(String(v))){ ok=false; }
+    if(!ok){ const bx=app.querySelector(`.fld[data-f="${q.id}"]`); if(bx){ bx.classList.add('inv'); bx.querySelector('input').focus(); return false; }
+      const em=document.getElementById('erro'); if(em) em.textContent=msg; const t=app.querySelector('.tela'); if(t){ t.classList.remove('treme'); void t.offsetWidth; t.classList.add('treme'); } const el=document.getElementById('q_'+q.id); if(el) el.focus(); return false; }
+  }
+  return true;
+}
+function render(dir){
+  if(enviado) return fim();
+  if(tela<0) return intro();
+  document.body.classList.remove('abrindo');
+  const T=TELAS[tela], e=ETAPAS[T.ei], ultima=tela===TELAS.length-1;
+  barra.style.width=Math.round(tela/TELAS.length*100)+'%';
+  const unica=T.qs.length===1?T.qs[0]:null, auto=unica&&unica.tipo==='uma';
+  const nm=primeiro();
+  const corpo=unica
+    ? `${unica.oferta?OFERTA:''}<h2 class="perg${unica.oferta?' perg-oferta':''}">${esc(unica.p)}${unica.ob?'':' <span class="ob">(opcional)</span>'}</h2>${unica.d?`<p class="d">${esc(unica.d)}</p>`:''}${campo(unica)}`
+    : `<h2 class="perg">${nm?esc(nm)+', vamos':'Vamos'} começar pelos seus dados</h2><p class="d">É por aqui que o time fala com você se a sua aplicação for aprovada.</p><div class="grupo">${T.qs.map(q=>`<div class="fld" data-f="${q.id}"><label for="q_${q.id}">${q.id==='nome'?'Nome completo':q.id==='email'?'E-mail':'WhatsApp com DDD'}</label>${campo(q)}<p class="ms">${q.id==='nome'?'Escreva o seu nome completo.':q.id==='email'?'Confira o e-mail: falta algo ou tem um erro de digitação.':'Confira o número com DDD.'}</p></div>`).join('')}</div>`;
+  app.innerHTML=`<div class="nav"><button type="button" id="voltar">← Voltar</button><span class="cont">Parte ${T.ei+1} de ${ETAPAS.length}</span></div>
+    <div class="tela${dir<0?' volta':''}"><div class="kick">${esc(e.titulo)}</div>
+    ${T.lead?`<div class="lead-box">${esc(T.lead)}</div>`:''}${corpo}
+    <div class="erro-msg" id="erro" role="alert"></div>
+    <div class="ok-linha"${auto&&!ultima?' style="display:none"':''}><button class="btn" id="seguir" type="button">${ultima?'Enviar minha aplicação':'OK'}</button>
+      <span class="dica">${unica&&unica.tipo==='longa'?'':(unica&&(unica.tipo==='uma'||unica.tipo==='varias')?'ou aperte a letra':'ou aperte <kbd>Enter ↵</kbd>')}</span><span class="salvo" id="salvo"></span></div></div>`;
+  app.querySelectorAll('.opz button,.trilhaL button').forEach(b=>b.onclick=()=>escolher(b));
+  document.getElementById('seguir').onclick=()=>avancar();
+  document.getElementById('voltar').onclick=()=>{ lerTela(); if(tela===0){ tela=-1; guardaLocal(); render(-1); scrollTo(0,0); } else ir(tela-1,-1); };
+  const f=app.querySelector('.tela input,.tela textarea'); if(f&&matchMedia('(min-width:521px)').matches) setTimeout(()=>f.focus({preventScroll:true}),60);
+  app.querySelectorAll('.tela > input').forEach(el=>el.onkeydown=ev=>{ if(ev.key==='Enter'){ ev.preventDefault(); avancar(); } });
+  app.querySelectorAll('.tela input,.tela textarea').forEach(el=>el.addEventListener('input',()=>{ const em=document.getElementById('erro'); if(em) em.textContent=''; }));
+  if(!unica) ligaCampos();
+}
+function escolher(b){
+  const q=TODAS.find(z=>z.id===b.dataset.q); if(!q) return;
+  if(q.tipo==='varias'){ const a=new Set(Array.isArray(R[q.id])?R[q.id]:[]); a.has(b.dataset.v)?a.delete(b.dataset.v):a.add(b.dataset.v); R[q.id]=q.ops.filter(o=>a.has(o)); b.setAttribute('aria-pressed',String(a.has(b.dataset.v))); }
+  else { R[q.id]=b.dataset.v; b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+    if(q.vis==='trilha'){ const si=+b.dataset.i; b.parentNode.querySelectorAll('button').forEach(x=>{ const i=+x.dataset.i; x.classList.toggle('feito',i<si); x.classList.toggle('aqui',i===si); }); }
+    if(tela<TELAS.length-1) setTimeout(()=>avancar(),q.vis==='trilha'?900:300); else { const ok=app.querySelector('.ok-linha'); if(ok) ok.style.display=''; } }
+  const em=document.getElementById('erro'); if(em) em.textContent='';
+}
+async function avancar(){
+  if(indo) return; lerTela(); if(!validarTela()) return;
+  if(tela===TELAS.length-1){
+    const b=document.getElementById('seguir'), s=document.getElementById('salvo'); indo=true; b.disabled=true; s.textContent='Enviando…';
+    try{ const j=await salvar(true); if(!j||!j.ok) throw new Error(j&&j.erro||'erro'); enviado=true; guardaLocal(); render(); scrollTo(0,0); confete(); }
+    catch(err){ b.disabled=false; s.textContent='Não consegui enviar agora. As suas respostas estão guardadas neste aparelho: tente de novo em instantes.'; }
+    indo=false; return;
+  }
+  ir(tela+1,1);
+  salvar(false).catch(()=>{});   // salva em segundo plano a cada pergunta
+}
+function ir(n,dir){ tela=Math.max(0,Math.min(n,TELAS.length-1)); guardaLocal(); render(dir); scrollTo(0,0); }
+document.addEventListener('keydown',ev=>{
+  if(tela<0||enviado||ev.ctrlKey||ev.metaKey||ev.altKey) return;
+  const tag=(ev.target&&ev.target.tagName)||''; if(tag==='INPUT'||tag==='TEXTAREA') return;
+  const T=TELAS[tela]; if(!T||T.qs.length!==1) return; const q=T.qs[0];
+  if(q.tipo==='uma'||q.tipo==='varias'){ const i=LET.indexOf(ev.key.toUpperCase()); const bs=app.querySelectorAll('.opz button,.trilhaL button'); if(i>=0&&bs[i]){ ev.preventDefault(); escolher(bs[i]); return; } }
+  if(ev.key==='Enter'){ ev.preventDefault(); avancar(); }
+});
+function faltam(){
+  const ms=PRAZO-Date.now(); if(ms<=0) return null;
+  const hoje=new Date(), fim=new Date(PRAZO); const d0=Date.UTC(hoje.getFullYear(),hoje.getMonth(),hoje.getDate()), d1=Date.UTC(2026,11,15);
+  const dias=Math.round((d1-d0)/864e5);
+  return dias<=0?'Último dia':dias===1?'Termina amanhã':'Faltam '+dias+' dias';
+}
+function intro(){
+  barra.style.width='0%'; document.body.classList.add('abrindo');
+  const nm=primeiro(), f=faltam();
+  app.innerHTML=`<div class="tela abre">
+  <div class="hero2"><div class="sel"><i></i>Pré-seleção 2027</div>
+   <span class="nm">Plano</span><span class="nm b">Mestre<span class="ano">27</span></span>
+   <p class="sub"><b>6 meses de acompanhamento de perto</b> para o seu livro avançar em título, capa, sinopse, lançamento e vendas.</p>
+   <div class="prazo"><span>Aplicações até terça, 15/12</span>${f?`<span class="q">${f}</span>`:''}</div></div>
+  ${f?'':'<div class="fechado">As aplicações para a turma de 2027 foram encerradas.</div>'}
+  <h1 class="ola">${nm?esc(nm)+', você':'Você'} está na <em>pré-seleção</em>.</h1>
+  <p>Uma vez por ano, eu seleciono alguns poucos autores para um projeto especial. O de 2027 se chama Plano Mestre.</p>
+  <p>Toda semana, um passo. E o meu time corrigindo as suas práticas, de perto, até o seu livro sair do lugar.</p>
+  <h3>O que vem no Plano Mestre</h3>
+  <div class="comb">
+   <div><span>1</span><div><b>Diagnóstico AO VIVO individual</b><p>Com a Luciana, o meu braço direito, ainda em dezembro ou janeiro. Você sai com uma trilha só sua: o que fazer primeiro e o que pode esperar.</p></div></div>
+   <div><span>2</span><div><b>Um encontro AO VIVO por semana</b><p>Em grupo. Numa semana, a oficina mostra o passo. Na outra, o plantão resolve a dúvida de quem foi fazer. Plantões a partir do fim de janeiro, oficinas a partir de fevereiro.</p></div></div>
+   <div><span>3</span><div><b>As suas práticas corrigidas</b><p>Você envia, o time corrige e devolve com o próximo passo.</p></div></div>
+   <div class="d4"><span>+</span><div><b>O Método The Book Business completo</b><p>Vem junto, para você consultar quando quiser.</p></div></div>
+  </div>
+  <h3>Como funciona a aplicação</h3>
+  <ul class="linha"><li>Você responde algumas perguntas sobre você e o seu livro</li><li>O meu time lê cada aplicação</li><li>Se a sua for aprovada, a gente fala com você pelo WhatsApp para confirmar a sua vaga</li></ul>
+  <div class="fecho"><p>Responda com calma e com sinceridade. É por aqui que eu conheço você e o seu livro.</p>
+  <p>Um abraço,</p><div class="ass-l"><img src="dany-rosto.webp" alt="" width="52" height="52"><p class="ass">Dany Sakugawa<small>Fundadora da The Book Business</small></p></div></div>
+  ${f?`<div class="cta"><button class="btn" id="comecar" type="button">${Object.keys(R).length?'Continuar minha aplicação':'Fazer minha aplicação'}</button><span class="salvo">As respostas ficam salvas a cada pergunta.</span></div>`:`<a class="dezza" href="${DEZZA}" target="_blank" rel="noopener"><span class="dz-av">D</span><span class="dz-tx"><small>Ficou alguma dúvida?</small><b>Fale com a Dezza, do nosso time</b><em>Responde pelo WhatsApp</em></span><span class="dz-seta">→</span></a>`}</div>`;
+  const c=document.getElementById('comecar'); if(c) c.onclick=()=>{ const prim=TELAS.findIndex(T=>T.qs.some(q=>q.ob&&(Array.isArray(R[q.id])?!R[q.id].length:!String(R[q.id]||'').trim()))); ir(prim<0?TELAS.length-1:prim,1); };
+}
+function zapBonito(v){ v=String(v||''); if(v.charAt(0)==='+') return v; return mascaraTel(v); }
+function fim(){
+  barra.style.width='100%'; document.body.classList.remove('abrindo');
+  const nm=primeiro(), nao=R.investimento==='Não é para mim neste momento';
+  app.innerHTML=`<div class="tela fim2"><div class="selo" aria-hidden="true">✓</div>
+  <h1 class="ok">Aplicação enviada${nm?', '+esc(nm):''}.</h1>
+  <p class="lead" style="margin-bottom:22px">${nao?'Obrigada por contar com sinceridade.':'Agora é com o meu time.'}</p>
+  ${nao?`<div class="cartao"><b>Se mudar de ideia, ainda dá tempo.</b><p>As aplicações ficam abertas até terça, 15/12. É só falar com a Dezza.</p></div>`:
+  `<div class="trilha" aria-label="Etapas da aplicação"><div class="feito"><i></i>Aplicação</div><div class="agora"><i></i>Leitura</div><div><i></i>Conversa</div><div><i></i>Vaga</div></div>
+  <div class="cartao"><b>O time vai ler a sua aplicação com atenção.</b><p>Se ela for aprovada, você recebe uma mensagem no WhatsApp <span class="zapn">${esc(zapBonito(R.whatsapp))}</span> para confirmar a sua vaga. Fique de olho.</p></div>`}
+  <a class="dezza" href="${DEZZA}" target="_blank" rel="noopener"><span class="dz-av">D</span><span class="dz-tx"><small>Ficou alguma dúvida?</small><b>Fale com a Dezza, do nosso time</b><em>Responde pelo WhatsApp</em></span><span class="dz-seta">→</span></a>
+  ${nao?'':`<h3 style="font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-50);margin:30px 0 12px">Os próximos passos de quem entrar</h3>
+  <ul class="linha"><li>Diagnóstico AO VIVO individual com a Luciana, em dezembro ou janeiro</li><li>Plantões de dúvidas a partir do fim de janeiro</li><li>Oficinas a partir de fevereiro</li></ul>`}</div>`;
+}
+function confete(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const box=document.createElement('div'); box.className='confete'; const cores=['#fe7743','#c8102e','#0a0a0a','#ffcc00','#fffae5'];
+  for(let i=0;i<70;i++){ const p=document.createElement('i'); p.style.left=Math.random()*100+'%'; p.style.background=cores[i%cores.length]; p.style.animationDelay=(Math.random()*.6)+'s'; p.style.animationDuration=(2+Math.random()*1.4)+'s'; p.style.transform=`rotate(${Math.random()*180}deg)`; box.appendChild(p); }
+  document.body.appendChild(box); setTimeout(()=>box.remove(),4200);
+}
+function iniciar(){
+  const loc=leLocal(); if(loc&&loc.R){ R=loc.R; aid=loc.aid||null; enviado=!!loc.enviado&&!TESTE; }
+  render();
+}
+iniciar();
+})();
+</script>
+</body>
+</html>
