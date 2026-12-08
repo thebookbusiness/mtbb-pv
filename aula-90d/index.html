@@ -417,8 +417,8 @@ $('fChat').addEventListener('submit',function(ev){
     var resp=r.resposta, alvo=Math.min(60e3,25e3+resp.length*150), dig=null;
     var falta=Math.max(0,alvo-(Date.now()-t0)), digEm=Math.max(0,falta-Math.min(8e3,3e3+resp.length*25));
     if(Q.get('rapido')==='1'&&TESTE){falta=1500;digEm=200;}   /* só para ensaio: ?teste=1&rapido=1 */
-    setTimeout(function(){dig=linhaChat('Assistente The Book Business','digitando…','eq dig');},digEm);
-    setTimeout(function(){if(dig)dig.remove();linhaChat('Assistente The Book Business',resp,'eq');},falta);
+    setTimeout(function(){dig=linhaChat('Equipe The Book Business','digitando…','eq dig');},digEm);
+    setTimeout(function(){if(dig)dig.remove();linhaChat('Equipe The Book Business',resp,'eq');},falta);
   });
 });
 
