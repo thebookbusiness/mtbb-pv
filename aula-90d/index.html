@@ -395,19 +395,24 @@ function linhaChat(nome,texto,tipo){
   if(perto||tipo==='eu') box.scrollTop=box.scrollHeight;
   return d;
 }
+/* 09/12: o que a pessoa escreveu (e a resposta que recebeu) volta quando ela recarrega a página; só neste aparelho e só no dia da aula */
+function minhasChave(){return 'sala90d_minhas_'+estado().dia+(TESTE?'_t':'');}
+function guardarMinha(nome,texto,tipo){try{var a=JSON.parse(ls.get(minhasChave())||'[]');a.push([nome,texto,tipo]);ls.set(minhasChave(),JSON.stringify(a.slice(-40)));}catch(e){}}
+function minhasDeVolta(){try{JSON.parse(ls.get(minhasChave())||'[]').forEach(function(m){linhaChat(m[0],m[1],m[2]);});}catch(e){}}
 var chatCortado=false;
 function avancarChat(seg){
   if(!chat.length) return;
   /* quem entra atrasado vê só as últimas 25 mensagens, já no fim da lista (o chat pode carregar depois do vídeo) */
   if(!chatCortado){chatCortado=true;while(chatIdx<chat.length&&chat[chatIdx][0]<=seg)chatIdx++;chatIdx=Math.max(0,chatIdx-25);
     while(chatIdx<chat.length&&chat[chatIdx][0]<=seg){var m0=chat[chatIdx++];linhaChat(m0[1],m0[2],m0[3]?'eq':'');}
+    minhasDeVolta();
     $('msgs').scrollTop=$('msgs').scrollHeight;return;}
   while(chatIdx<chat.length&&chat[chatIdx][0]<=seg){var m=chat[chatIdx++];linhaChat(m[1],m[2],m[3]?'eq':'');}
 }
 $('fChat').addEventListener('submit',function(ev){
   ev.preventDefault();var v=$('iChat').value.trim();if(!v||!eu)return;
   if(fase!=='aula'){$('iChat').value='';return;}
-  linhaChat(primeiroNome(),v,'eu');$('iChat').value='';
+  linhaChat(primeiroNome(),v,'eu');guardarMinha(primeiroNome(),v,'eu');$('iChat').value='';
   /* 07/12: quando a assistente não sabe, ela não responde (sem "digitando" que some sem resposta).
      Atraso humano (cliente 07/12): a resposta aparece de 25 a 60 s depois da pergunta, conforme o tamanho,
      com "digitando…" só nos últimos segundos. */
@@ -418,7 +423,7 @@ $('fChat').addEventListener('submit',function(ev){
     var falta=Math.max(0,alvo-(Date.now()-t0)), digEm=Math.max(0,falta-Math.min(8e3,3e3+resp.length*25));
     if(Q.get('rapido')==='1'&&TESTE){falta=1500;digEm=200;}   /* só para ensaio: ?teste=1&rapido=1 */
     setTimeout(function(){dig=linhaChat('Equipe The Book Business','digitando…','eq dig');},digEm);
-    setTimeout(function(){if(dig)dig.remove();linhaChat('Equipe The Book Business',resp,'eq');},falta);
+    setTimeout(function(){if(dig)dig.remove();linhaChat('Equipe The Book Business',resp,'eq');guardarMinha('Equipe The Book Business',resp,'eq');},falta);
   });
 });
 
