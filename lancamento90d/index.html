@@ -26,7 +26,7 @@
      próprio tempo de carga. Os dois preloads são o script do teste A/B e o
      smartplayer; os dns-prefetch são os hosts que o vídeo usa depois. -->
 <script>!function(i,n){i._plt=i._plt||(n&&n.timeOrigin?n.timeOrigin+n.now():Date.now())}(window,performance);</script>
-<link rel="preload" href="https://scripts.converteai.net/6b353be1-c671-4a98-af52-02bc731efaae/ab-test/6afa2c159ae0e713609f6e3f/player.js" as="script">
+<link rel="preload" href="https://scripts.converteai.net/6b353be1-c671-4a98-af52-02bc731efaae/ab-test/6b1d9da2aedfafe21cf140e2/player.js" as="script">
 <link rel="preload" href="https://scripts.converteai.net/lib/js/smartplayer-wc/v4/smartplayer.js" as="script">
 <link rel="dns-prefetch" href="https://cdn.converteai.net">
 <link rel="dns-prefetch" href="https://scripts.converteai.net">
@@ -1273,6 +1273,11 @@ html.js.sem-motion .hero .player,html.js.sem-motion .stats{
     'vid-6afa2224086871827a97b08f': 22*60+34,   // V3 B · vídeo de 28min16
     'vid-6afa236a8360444fc8f5139b': 22*60+38,   // V3 C · vídeo de 28min20
     'vid-6afa253d086871827a97b093': 22*60+25,   // V3 D · vídeo de 28min07
+    /* 12/12: teste "90D - V3 D x D6 x D7 (aberturas)". Só o 1º minuto muda;
+       mesmo corpo e mesma duração da D, então o preço cai no mesmo segundo. */
+    'vid-6b1d9d928525e0c49a0cffa3': 22*60+25,   // V3 D controle (cópia da D)
+    'vid-6b1d9979920630ef0ef4aab7': 22*60+25,   // V3 D6 atrás dela
+    'vid-6b1d997b920630ef0ef4aaba': 22*60+25,   // V3 D7 colagem
   };
 
   /* ⬆⬆⬆ ----------------------------------- ⬆⬆⬆ */
@@ -1859,8 +1864,8 @@ html.js.sem-motion .hero .player,html.js.sem-motion .stats{
      trava lá em cima).
      ============================================================ */
   var VSL = {
-    src: 'https://scripts.converteai.net/6b353be1-c671-4a98-af52-02bc731efaae/ab-test/6afa2c159ae0e713609f6e3f/player.js',
-    id:  'ab-6afa2c159ae0e713609f6e3f',
+    src: 'https://scripts.converteai.net/6b353be1-c671-4a98-af52-02bc731efaae/ab-test/6b1d9da2aedfafe21cf140e2/player.js',
+    id:  'ab-6b1d9da2aedfafe21cf140e2',
     temporaria: false
   };
 
