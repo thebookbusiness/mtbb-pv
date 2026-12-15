@@ -381,7 +381,7 @@ $('fEntrar').addEventListener('submit',function(ev){
 var CORES=['#5b4bd6','#c2410c','#0e7490','#a21caf','#15803d','#b45309','#be123c','#1d4ed8','#4d7c0f','#6d28d9'];
 function corDe(nome){var h=0;for(var i=0;i<nome.length;i++)h=(h*31+nome.charCodeAt(i))>>>0;return CORES[h%CORES.length];}
 var chat=[], chatIdx=0;
-fetch('chat.json?v=1').then(function(r){return r.json();}).then(function(d){chat=d;}).catch(function(){});
+fetch('chat.json?v=2').then(function(r){return r.json();}).then(function(d){chat=d;}).catch(function(){});
 function linhaChat(nome,texto,tipo){
   var box=$('msgs'), perto=box.scrollHeight-box.scrollTop-box.clientHeight<90;
   var d=document.createElement('div');d.className='msg'+(tipo?' '+tipo:'');
