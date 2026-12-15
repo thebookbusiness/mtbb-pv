@@ -84,7 +84,8 @@ button{font:inherit}
 /* 15/12: vinheta da The Book Business de fundo na sala de espera (muda, em loop; com som uma vez nos últimos segundos) */
 .capa>*{position:relative;z-index:1}
 .capa>video.vinheta{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
-.capa>.veu{position:absolute;inset:0;z-index:0;background:linear-gradient(rgba(10,10,10,.62),rgba(10,10,10,.8))}
+.capa>.veu{position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse at center,rgba(10,10,10,.72) 0%,rgba(10,10,10,.5) 55%,rgba(10,10,10,.35) 100%)}
+.capa h2,.capa .quando,.capa .aviso{text-shadow:0 1px 8px rgba(0,0,0,.7)}
 .msgs .vazio .lista{margin:0 auto 14px;padding:0;list-style:none;text-align:left;max-width:300px;color:#e8e8e8}
 .msgs .vazio .lista li{position:relative;padding-left:22px;margin:8px 0}
 .msgs .vazio .lista li:before{content:'✓';position:absolute;left:0;color:var(--verde);font-weight:700}
