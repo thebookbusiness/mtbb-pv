@@ -226,7 +226,7 @@ h1.titulo{font-size:20px;line-height:1.35;font-weight:600;margin:14px 0 10px}
   <aside class="chat">
     <header>Chat da aula<small id="chatSub"></small></header>
     <p class="fixada" id="fixada" hidden><b>📌 Equipe</b><span id="fixadaTx"></span></p>
-    <div class="msgs" id="msgs"><div class="vazio" id="chatVazio"><b>Nesta aula a Dany mostra:</b><ul class="lista"><li>Quantos livros um best-seller vende de verdade numa semana</li><li>Qual das 4 listas faz mais sentido para o seu livro</li><li>O que fazer no seu lançamento para entrar nela</li></ul>O chat abre junto com a aula.</div></div>
+    <div class="msgs" id="msgs"><div class="vazio" id="chatVazio"><b>Nesta aula a Dany mostra:</b><ul class="lista"><li>Quantos livros um best-seller vende de verdade numa semana</li><li>Qual das 4 listas faz mais sentido para o seu livro</li><li>O que fazer no seu lançamento para entrar nela</li></ul></div></div>
     <form id="fChat" autocomplete="off">
       <div class="eu" id="euChat"></div>
       <input id="iChat" maxlength="500" placeholder="Escreva sua dúvida ou comentário" aria-label="Escreva sua dúvida ou comentário">
@@ -377,11 +377,13 @@ function decidir(){
     $('capaTitulo').textContent='Como o seu livro pode virar best-seller no lançamento';
     $('capaQuando').textContent=(diaBR(agora())===st.dia)?'A aula começa hoje às 20h':'A aula começa às 20h';
     vinheta(true);
+    /* 15/12: chat aberto na espera com uma pergunta fácil da equipe (cliente: incentivar a escrever antes da aula) */
+    if(eu&&!$('pergEspera')){var pe=linhaChat('Equipe The Book Business','Enquanto a aula não começa: de onde você vai assistir hoje? 👇','eq');pe.id='pergEspera';}
     if(mudou){contar(st.alvo);if(eu)umaVez('espera');}
   } else if(st.fase==='aula'){
     if(!eu) return;
     $('capa').hidden=true;$('escudo').hidden=false;$('ctl').hidden=false;vinheta(false);
-    $('chatVazio')&&$('chatVazio').remove();
+    if(!chatCortado) $('msgs').innerHTML=''; /* 15/12: limpa a espera; as mensagens da pessoa voltam com minhasDeVolta */
     iniciarAula();
   } else {
     pararAula();
@@ -440,13 +442,13 @@ function avancarChat(seg){
 }
 $('fChat').addEventListener('submit',function(ev){
   ev.preventDefault();var v=$('iChat').value.trim();if(!v||!eu)return;
-  if(fase!=='aula'){$('iChat').value='';return;}
+  if(fase!=='aula'&&fase!=='espera'){$('iChat').value='';return;}
   linhaChat(primeiroNome(),v,'eu');guardarMinha(primeiroNome(),v,'eu');$('iChat').value='';
   /* 07/12: quando a assistente não sabe, ela não responde (sem "digitando" que some sem resposta).
      Atraso humano (cliente 07/12): a resposta aparece de 25 a 60 s depois da pergunta, conforme o tamanho,
      com "digitando…" só nos últimos segundos. */
   var t0=Date.now();
-  enviar('mensagem',{texto:v}).then(function(r){
+  enviar('mensagem',{texto:v,espera:fase==='espera'?1:0}).then(function(r){
     if(!(r&&r.resposta)) return;
     var resp=r.resposta, alvo=Math.min(60e3,25e3+resp.length*150), dig=null;
     var falta=Math.max(0,alvo-(Date.now()-t0)), digEm=Math.max(0,falta-Math.min(8e3,3e3+resp.length*25));
