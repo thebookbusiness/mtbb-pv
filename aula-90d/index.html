@@ -133,6 +133,7 @@ h1.titulo{font-size:20px;line-height:1.35;font-weight:600;margin:14px 0 10px}
 .msg.eu .nm{color:#fff}
 .msg.venda{margin:4px 12px;padding:9px 12px;border-radius:8px;background:#1d2b12;border:1px solid rgba(160,236,80,.35);color:#e6f5d4;font-weight:500}
 .msg.dig .tx{color:var(--sub);font-style:italic}
+.abre{margin:0;padding:16px;text-align:center;font-size:14px;opacity:.75;border-top:1px solid rgba(255,255,255,.12)}
 .fixada{margin:0;padding:10px 16px;border-bottom:1px solid var(--linha);background:#1d2b12;color:#e6f5d4;font-size:13px;line-height:1.45;display:flex;gap:8px;align-items:flex-start}
 .fixada b{color:var(--verde);font-weight:600;white-space:nowrap}
 .fixada[hidden]{display:none}
@@ -228,6 +229,7 @@ h1.titulo{font-size:20px;line-height:1.35;font-weight:600;margin:14px 0 10px}
     <header>Chat da aula<small id="chatSub"></small></header>
     <p class="fixada" id="fixada" hidden><b>📌 Equipe</b><span id="fixadaTx"></span></p>
     <div class="msgs" id="msgs"><div class="vazio" id="chatVazio"><b>Nesta aula a Dany mostra:</b><ul class="lista"><li>Quantos livros um best-seller vende de verdade numa semana</li><li>Qual das 4 listas faz mais sentido para o seu livro</li><li>O que fazer no seu lançamento para entrar nela</li></ul></div></div>
+    <p class="abre" id="chatAbre" hidden>O chat abre assim que a aula começar.</p>
     <form id="fChat" autocomplete="off">
       <div class="eu" id="euChat"></div>
       <input id="iChat" maxlength="500" placeholder="Escreva sua dúvida ou comentário" aria-label="Escreva sua dúvida ou comentário">
@@ -266,7 +268,7 @@ h1.titulo{font-size:20px;line-height:1.35;font-weight:600;margin:14px 0 10px}
 <script>
 (function(){
 'use strict';
-var VT_ORG='6b353be1-c671-4a98-af52-02bc731efaae', VID='6b1780debae6ba525253f45d', DUR=5766, PITCH=3651, BOTAO=4242, HORA_UTC=23; /* 20h em Brasília = 23h UTC */
+var VT_ORG='6b353be1-c671-4a98-af52-02bc731efaae', VID='6b1780debae6ba525253f45d', DUR=5766, PITCH=3651, BOTAO=4242, HORA_UTC=23, ABRE=24; /* 20h em Brasília = 23h UTC */
 var FN='https://jsqtpsxpaclslakafmvd.supabase.co/functions/v1/sala-90d';
 var $=function(id){return document.getElementById(id);};
 var Q=new URLSearchParams(location.search);
@@ -369,7 +371,7 @@ function decidir(){
   $('telaEntrada').hidden=!!eu;
   var st=estado();
   if(st.fase===fase&&fase==='aula') return;
-  var mudou=st.fase!==fase, veioDaEspera=fase==='espera'; fase=st.fase;
+  var mudou=st.fase!==fase; fase=st.fase;
   $('pHora').hidden=st.fase!=='espera'; /* o horário só interessa antes da aula */
   if(st.fase==='espera'){
     $('capa').hidden=false;$('escudo').hidden=true;$('ctl').hidden=true;
@@ -378,15 +380,13 @@ function decidir(){
     $('capaTitulo').textContent='Como o seu livro pode virar best-seller no lançamento';
     $('capaQuando').textContent=(diaBR(agora())===st.dia)?'A aula começa hoje às 20h':'A aula começa às 20h';
     vinheta(true);
-    /* 15/12: chat aberto na espera com uma pergunta fácil da equipe (cliente: incentivar a escrever antes da aula) */
-    if(eu&&!$('pergEspera')){var pe=linhaChat('Equipe The Book Business','Enquanto a aula não começa: de onde você vai assistir hoje? 👇','eq');pe.id='pergEspera';}
+    /* 15/12 (cliente): sem chat na espera; ele abre aos 24 s da aula (ABRE), já com as primeiras mensagens */
+    travarChat(true);
     if(mudou){contar(st.alvo);if(eu)umaVez('espera');}
   } else if(st.fase==='aula'){
     if(!eu) return;
     $('capa').hidden=true;$('escudo').hidden=false;$('ctl').hidden=false;vinheta(false);
-    /* 15/12 (cliente: "começa com o chat vazio"): quem estava na espera continua com a conversa na tela;
-       sem isso o chat zerava às 20h. Quem chega direto na aula recebe as suas de volta com minhasDeVolta. */
-    if(veioDaEspera) jaNaTela=true; else if(!chatCortado) $('msgs').innerHTML='';
+    if(!chatCortado) travarChat(true);
     iniciarAula();
   } else {
     pararAula();
@@ -415,7 +415,7 @@ $('fEntrar').addEventListener('submit',function(ev){
 var CORES=['#5b4bd6','#c2410c','#0e7490','#a21caf','#15803d','#b45309','#be123c','#1d4ed8','#4d7c0f','#6d28d9'];
 function corDe(nome){var h=0;for(var i=0;i<nome.length;i++)h=(h*31+nome.charCodeAt(i))>>>0;return CORES[h%CORES.length];}
 var chat=[], chatIdx=0;
-fetch('chat.json?v=4').then(function(r){return r.json();}).then(function(d){chat=d;}).catch(function(){});
+fetch('chat.json?v=5').then(function(r){return r.json();}).then(function(d){chat=d;}).catch(function(){});
 function linhaChat(nome,texto,tipo){
   var box=$('msgs'), perto=box.scrollHeight-box.scrollTop-box.clientHeight<90;
   var d=document.createElement('div');d.className='msg'+(tipo?' '+tipo:'');
@@ -433,13 +433,15 @@ function linhaChat(nome,texto,tipo){
 function minhasChave(){return 'sala90d_minhas_'+estado().dia+(TESTE?'_t':'');}
 function guardarMinha(nome,texto,tipo){try{var a=JSON.parse(ls.get(minhasChave())||'[]');a.push([nome,texto,tipo]);ls.set(minhasChave(),JSON.stringify(a.slice(-40)));}catch(e){}}
 function minhasDeVolta(){try{JSON.parse(ls.get(minhasChave())||'[]').forEach(function(m){linhaChat(m[0],m[1],m[2]);});}catch(e){}}
-var chatCortado=false, jaNaTela=false;
+var chatCortado=false;
+function travarChat(sim){$('fChat').style.display=sim?'none':'';$('chatAbre').hidden=!sim;$('chatAbre').textContent=fase==='aula'?'O chat abre em instantes.':'O chat abre assim que a aula começar.';}
 function avancarChat(seg){
-  if(!chat.length) return;
+  if(!chat.length||seg<ABRE) return;
+  if(!chatCortado){$('msgs').innerHTML='';travarChat(false);}
   /* quem entra atrasado vê só as últimas 25 mensagens, já no fim da lista (o chat pode carregar depois do vídeo) */
   if(!chatCortado){chatCortado=true;while(chatIdx<chat.length&&chat[chatIdx][0]<=seg)chatIdx++;chatIdx=Math.max(0,chatIdx-25);
     while(chatIdx<chat.length&&chat[chatIdx][0]<=seg){var m0=chat[chatIdx++];linhaChat(m0[1],m0[2],m0[3]?'eq':'');}
-    if(!jaNaTela) minhasDeVolta();
+    minhasDeVolta();
     $('msgs').scrollTop=$('msgs').scrollHeight;return;}
   while(chatIdx<chat.length&&chat[chatIdx][0]<=seg){var m=chat[chatIdx++];linhaChat(m[1],m[2],m[3]?'eq':'');}
 }
@@ -464,7 +466,7 @@ $('fChat').addEventListener('submit',function(ev){
 /* ---------- mensagens da equipe (04/12): respostas privadas, recados para todos e aviso fixado, vindos do Miolo ---------- */
 var eqVistas={}, eqNos={}, pollEquipe=null;
 function lerEquipe(){
-  if(!eu||fase!=='aula') return;
+  if(!eu||fase!=='aula'||!chatCortado) return;
   enviar('novas').then(function(r){
     if(!r||!r.equipe) return; var vivas={}, fix=null;
     r.equipe.forEach(function(m){ vivas[m.id]=1; if(m.fixada) fix=m;
