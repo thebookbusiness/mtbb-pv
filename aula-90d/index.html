@@ -102,18 +102,38 @@ h1.titulo{font-size:20px;line-height:1.35;font-weight:600;margin:14px 0 10px}
 .canal .quem span{font-size:12.5px;color:var(--sub)}
 .pilula{display:inline-flex;align-items:center;gap:7px;background:var(--sup2);border-radius:99px;padding:8px 14px;font-size:13.5px;font-weight:500;color:var(--txt);white-space:nowrap}
 .pilula .pulsa{width:7px;height:7px}
-.oferta{margin-top:14px;background:linear-gradient(180deg,#1f2a12,#171d10);border:1px solid rgba(160,236,80,.5);border-radius:12px;padding:18px 20px;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;animation:sobe .5s ease}
-@keyframes sobe{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.oferta h3{margin:0 0 4px;font-size:17px;font-weight:700}
-.oferta p{margin:0;color:#d4dccb;font-size:14px;line-height:1.5}
-.oferta .preco{margin-top:6px;font-size:15px}
-.oferta .preco s{color:var(--sub)}
-.oferta .preco b{color:var(--verde);font-size:20px}
+.oferta{margin-top:14px;background:linear-gradient(180deg,#22300f,#161d0d);border:1px solid rgba(160,236,80,.6);border-radius:14px;padding:16px 20px;display:grid;grid-template-columns:104px minmax(0,1fr) 272px;gap:16px;align-items:center;animation:sobe .5s ease}
+.oferta .of-img{width:100%;height:auto;display:block}
+.oferta h3{margin:0 0 4px;font-size:17px;line-height:1.3;font-weight:700;color:#fff}
+.oferta p{margin:0;color:#d4dccb;font-size:14px;line-height:1.45}
+.oferta .of-tx p b{color:#fff}
+.oferta ul{list-style:none;margin:8px 0 0;padding:0;font-size:13.5px;line-height:1.35;color:#f1f1f1}
+.oferta li{position:relative;padding-left:22px;margin:5px 0}
+.oferta li:before{content:'✓';position:absolute;left:0;color:var(--verde);font-weight:700}
+.oferta .of-pg{text-align:center}
+.oferta .preco{color:#fff;white-space:nowrap;line-height:1.15}
+.oferta .preco small{font-size:15px}
+.oferta .preco b{color:var(--verde);font-size:32px;font-weight:700}
+.oferta .avista{font-size:13.5px;margin:2px 0 10px}
+.oferta .avista s{color:var(--sub);margin-left:4px}
 .btn{display:inline-flex;align-items:center;justify-content:center;width:100%;font:inherit;font-size:16px;font-weight:700;color:var(--verde-esc);background:var(--verde);border:0;border-radius:99px;padding:14px 22px;cursor:pointer;text-decoration:none;text-align:center}
 .btn:hover{filter:brightness(1.06)}
-.oferta .btn{width:auto;white-space:nowrap}
-.oferta .timer{margin-top:8px;font-size:14px;color:#d4dccb}
-.oferta .timer b{display:inline-block;min-width:76px;color:#fff;font-size:17px;font-variant-numeric:tabular-nums;letter-spacing:.5px}
+.oferta .btn,.faixa .btn{white-space:nowrap;padding-left:14px;padding-right:14px}
+.oferta .btn{font-size:15.5px;animation:chama 4s ease-in-out 2s infinite}
+.oferta .timer{margin-top:8px;font-size:13.5px}
+.oferta .timer b{display:inline-block;min-width:70px;color:#fff;font-size:15px;font-variant-numeric:tabular-nums}
+@keyframes sobe{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes chama{0%,82%,100%{transform:none;box-shadow:none}88%{transform:scale(1.035);box-shadow:0 0 0 7px rgba(160,236,80,.18)}94%{transform:none}}
+/* quando a oferta abre, o cartão sobe para logo abaixo do vídeo (antes o botão ficava cortado no celular e em tela menor) */
+.com-oferta h1.titulo,.com-oferta .canal{display:none}
+/* faixa dentro do vídeo: só quando o cartão não está à vista (tela cheia, ou a pessoa rolou para o chat) */
+.faixa{position:absolute;left:0;right:0;bottom:0;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 18px;background:rgba(15,26,5,.94);border-top:1px solid rgba(160,236,80,.6);animation:sobe .4s ease}
+.faixa p{margin:0;color:#fff;font-size:17px;line-height:1.3;font-weight:600}
+.faixa p b{color:var(--verde)}
+.faixa p span{display:block;font-size:13.5px;font-weight:400;color:#d4dccb}
+.faixa .btn{width:auto;flex:none;padding:12px 20px}
+.tem-faixa .ctl{bottom:84px}
+@media (prefers-reduced-motion:reduce){.oferta .btn,.oferta,.faixa{animation:none}}
 .desc{margin-top:14px;background:var(--sup2);border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.6}
 .desc b{font-weight:600}
 .desc p{margin:6px 0 0;color:#dcdcdc}
@@ -173,8 +193,12 @@ h1.titulo{font-size:20px;line-height:1.35;font-weight:600;margin:14px 0 10px}
   .info{padding:0 14px}
   h1.titulo{font-size:16.5px;margin:12px 0 8px}
   .canal img{width:36px;height:36px}
-  .oferta{grid-template-columns:1fr;padding:14px 16px}
-  .oferta .btn{width:100%}
+  .oferta{grid-template-columns:minmax(0,1fr);gap:10px;padding:12px 14px;margin-top:10px}
+  .oferta .of-img{display:none}
+  .oferta h3{font-size:16.5px}.oferta p,.oferta ul{font-size:13.5px}.oferta ul{margin-top:6px}.oferta li{margin:3px 0}
+  .oferta .preco b{font-size:28px}.oferta .avista{margin-bottom:8px;font-size:13px}.oferta .timer{margin-top:6px}
+  .faixa:not(.cheia){padding:7px 10px;gap:8px}.faixa:not(.cheia) p{font-size:13px}.faixa:not(.cheia) p span{display:none}.faixa:not(.cheia) .btn{font-size:13px;padding:8px 12px}
+  .tem-faixa .ctl{bottom:58px}
   .desc{display:none}
   .chat{position:static;height:auto;min-height:0;border-radius:0;border-width:1px 0 0;margin-top:12px}
   .msgs{flex:0 0 auto;min-height:260px;max-height:none;height:calc(100dvh - var(--topo) - 56.25vw - 250px)} /* flex:none: sem isso a lista crescia sem limite e a mensagem nova ficava fora da tela */
@@ -203,6 +227,7 @@ h1.titulo{font-size:20px;line-height:1.35;font-weight:600;margin:14px 0 10px}
       <div class="ctl" id="ctl" hidden>
         <button id="btTela" type="button" aria-label="Tela cheia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
       </div>
+      <div class="faixa" id="faixa" hidden><p>12x de <b>R$ 119,76</b><span>Com os R$ 297 do Lançamento 90D de volta, só hoje</span></p><a class="btn" target="_blank" rel="noopener">Clique para garantir sua vaga</a></div>
       <div class="capa" id="capa">
         <video class="vinheta" id="capaVid" src="vinheta.mp4" poster="vinheta.jpg" muted loop playsinline autoplay preload="auto" aria-hidden="true" hidden></video>
         <div class="veu" id="capaVeu" hidden></div>
@@ -262,20 +287,29 @@ h1.titulo{font-size:20px;line-height:1.35;font-weight:600;margin:14px 0 10px}
 
 <template id="tplOferta">
   <div class="oferta">
-    <div>
-      <h3>Oferta especial para quem está nesta aula</h3>
-      <p>Método The Book Business com o cashback do seu Lançamento 90D. Vale só até hoje, 23h59.</p>
-      <p class="preco">De <s>R$ 1.500</s> por <b>R$ 1.200</b> · ou 12x de R$ 119,76</p>
-      <p class="timer">A oferta termina em <b data-timer>--:--:--</b></p>
+    <img class="of-img" src="../assets/playbooks-metodo-the-book-business.webp" alt="Os 3 Playbooks do Método The Book Business" width="640" height="562">
+    <div class="of-tx">
+      <h3>Coloque o seu livro no caminho da lista dos mais vendidos</h3>
+      <p>Método The Book Business, com os <b>R$&nbsp;297</b> do seu Lançamento 90D de volta</p>
+      <ul>
+        <li>24 encontros AO VIVO em grupo com a Dany</li>
+        <li>3 Playbooks físicos na sua casa</li>
+        <li>Autoridade Digital para Escritores, só hoje</li>
+      </ul>
     </div>
-    <a class="btn" target="_blank" rel="noopener" data-oferta>Quero a Oferta Especial</a>
+    <div class="of-pg">
+      <p class="preco"><small>12x de</small> <b>R$ 119,76</b></p>
+      <p class="avista">ou R$ 1.200 à vista <s>R$ 1.500</s></p>
+      <a class="btn" target="_blank" rel="noopener" data-oferta>Clique para garantir sua vaga</a>
+      <p class="timer">Termina hoje, em <b data-timer>--:--:--</b></p>
+    </div>
   </div>
 </template>
 
 <script>
 (function(){
 'use strict';
-var VT_ORG='6b353be1-c671-4a98-af52-02bc731efaae', VID='6b1780debae6ba525253f45d', DUR=5766, PITCH=3651, BOTAO=4242, HORA_UTC=23, ABRE=24; /* 20h em Brasília = 23h UTC */
+var VT_ORG='6b353be1-c671-4a98-af52-02bc731efaae', VID='6b1780debae6ba525253f45d', DUR=5766, PITCH=3651, BOTAO=4308, HORA_UTC=23, ABRE=24; /* 20h em Brasília = 23h UTC · BOTAO: 15/12, de 70:42 para 71:48, junto com o R$ 1.200 no slide (antes a sala mostrava o preço um minuto antes da Dany) */
 var FN='https://jsqtpsxpaclslakafmvd.supabase.co/functions/v1/sala-90d';
 var $=function(id){return document.getElementById(id);};
 var Q=new URLSearchParams(location.search);
@@ -339,9 +373,15 @@ function linkOferta(dia){
 function montarOferta(dia){
   var alvo=$('caixaOferta'); if(alvo.firstChild) return;
   var n=$('tplOferta').content.cloneNode(true), a=n.querySelector('[data-oferta]');a.href=linkOferta(dia);
-  a.addEventListener('click',function(){umaVez('clicou');try{window.fbq&&fbq('trackCustom','SalaClicouOferta');}catch(e){}});
+  var fx=$('faixa'), af=fx.querySelector('a');af.href=a.href;
+  function clicou(onde){return function(){var k='clicou|'+dia;if(!enviados[k]){enviados[k]=1;enviar('clicou',{onde:onde});}try{window.fbq&&fbq('trackCustom','SalaClicouOferta',{onde:onde});}catch(e){}};}
+  a.addEventListener('click',clicou('cartao'));af.addEventListener('click',clicou('video'));
   var tm=n.querySelector('[data-timer]');
-  alvo.appendChild(n);alvo.hidden=false;
+  alvo.appendChild(n);alvo.hidden=false;document.body.classList.add('com-oferta');
+  var naTela=true;
+  function pintarFaixa(){var cheia=!!(document.fullscreenElement||document.webkitFullscreenElement),ver=estado().fase==='aula'&&(cheia||!naTela);fx.hidden=!ver;fx.classList.toggle('cheia',cheia);$('caixaVideo').classList.toggle('tem-faixa',ver);}
+  if(window.IntersectionObserver) new IntersectionObserver(function(l){naTela=l[l.length-1].isIntersecting;pintarFaixa();},{rootMargin:'-'+Math.round($('caixaVideo').getBoundingClientRect().height+48)*(innerWidth<=1000?1:0)+'px 0px 0px 0px',threshold:.6}).observe(a);
+  document.addEventListener('fullscreenchange',pintarFaixa);document.addEventListener('webkitfullscreenchange',pintarFaixa);
   /* temporizador REAL: o cashback e a Autoridade Digital acabam às 23h59 do dia da aula (Brasília) */
   var fim=new Date(dia+'T23:59:59-03:00').getTime();
   function z(x){return (x<10?'0':'')+x;}
