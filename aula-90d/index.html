@@ -133,6 +133,13 @@ h1.titulo{font-size:20px;line-height:1.35;font-weight:600;margin:14px 0 10px}
 .msg.eu .nm{color:#fff}
 .msg.venda{margin:4px 12px;padding:9px 12px;border-radius:8px;background:#1d2b12;border:1px solid rgba(160,236,80,.35);color:#e6f5d4;font-weight:500}
 .msg.dig .tx{color:var(--sub);font-style:italic}
+.msgs .cartaz{margin:auto 0;padding:20px;text-align:left}
+.cartaz small{color:var(--verde);font-size:13px;font-weight:600}
+.cartaz h3{margin:4px 0 18px;color:#fff;font-size:21px;line-height:1.25;font-weight:700}
+.cartaz ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.cartaz li{padding:14px 16px;border-radius:12px;background:var(--sup);border:1px solid var(--linha)}
+.msgs .cartaz li b{margin:0 0 4px;color:var(--verde);font-size:30px;line-height:1.1;font-weight:700}
+.cartaz li span{display:block;color:#e8e8e8;font-size:14.5px;line-height:1.45}
 .abre{margin:0;padding:16px;text-align:center;font-size:14px;opacity:.75;border-top:1px solid rgba(255,255,255,.12)}
 .fixada{margin:0;padding:10px 16px;border-bottom:1px solid var(--linha);background:#1d2b12;color:#e6f5d4;font-size:13px;line-height:1.45;display:flex;gap:8px;align-items:flex-start}
 .fixada b{color:var(--verde);font-weight:600;white-space:nowrap}
@@ -228,7 +235,7 @@ h1.titulo{font-size:20px;line-height:1.35;font-weight:600;margin:14px 0 10px}
   <aside class="chat">
     <header>Chat da aula<small id="chatSub"></small></header>
     <p class="fixada" id="fixada" hidden><b>📌 Equipe</b><span id="fixadaTx"></span></p>
-    <div class="msgs" id="msgs"><div class="vazio" id="chatVazio"><b>Nesta aula a Dany mostra:</b><ul class="lista"><li>Quantos livros um best-seller vende de verdade numa semana</li><li>Qual das 4 listas faz mais sentido para o seu livro</li><li>O que fazer no seu lançamento para entrar nela</li></ul></div></div>
+    <div class="msgs" id="msgs"><div class="vazio cartaz" id="chatVazio"><small>Nesta aula</small><h3>O caminho do seu livro até a lista dos mais vendidos</h3><ul><li><b>300</b><span>vendas numa semana já podem colocar o seu livro em uma lista oficial</span></li><li><b>1 dia</b><span>para somar semanas de pré-venda e estrear entre os mais vendidos</span></li><li><b>5 passos</b><span>para chegar lá, sem milhão de seguidores nem editora grande</span></li></ul></div></div>
     <p class="abre" id="chatAbre" hidden>O chat abre assim que a aula começar.</p>
     <form id="fChat" autocomplete="off">
       <div class="eu" id="euChat"></div>
