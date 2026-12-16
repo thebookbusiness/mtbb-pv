@@ -369,7 +369,7 @@ function decidir(){
   $('telaEntrada').hidden=!!eu;
   var st=estado();
   if(st.fase===fase&&fase==='aula') return;
-  var mudou=st.fase!==fase; fase=st.fase;
+  var mudou=st.fase!==fase, veioDaEspera=fase==='espera'; fase=st.fase;
   $('pHora').hidden=st.fase!=='espera'; /* o horário só interessa antes da aula */
   if(st.fase==='espera'){
     $('capa').hidden=false;$('escudo').hidden=true;$('ctl').hidden=true;
@@ -384,7 +384,9 @@ function decidir(){
   } else if(st.fase==='aula'){
     if(!eu) return;
     $('capa').hidden=true;$('escudo').hidden=false;$('ctl').hidden=false;vinheta(false);
-    if(!chatCortado) $('msgs').innerHTML=''; /* 15/12: limpa a espera; as mensagens da pessoa voltam com minhasDeVolta */
+    /* 15/12 (cliente: "começa com o chat vazio"): quem estava na espera continua com a conversa na tela;
+       sem isso o chat zerava às 20h. Quem chega direto na aula recebe as suas de volta com minhasDeVolta. */
+    if(veioDaEspera) jaNaTela=true; else if(!chatCortado) $('msgs').innerHTML='';
     iniciarAula();
   } else {
     pararAula();
@@ -413,7 +415,7 @@ $('fEntrar').addEventListener('submit',function(ev){
 var CORES=['#5b4bd6','#c2410c','#0e7490','#a21caf','#15803d','#b45309','#be123c','#1d4ed8','#4d7c0f','#6d28d9'];
 function corDe(nome){var h=0;for(var i=0;i<nome.length;i++)h=(h*31+nome.charCodeAt(i))>>>0;return CORES[h%CORES.length];}
 var chat=[], chatIdx=0;
-fetch('chat.json?v=3').then(function(r){return r.json();}).then(function(d){chat=d;}).catch(function(){});
+fetch('chat.json?v=4').then(function(r){return r.json();}).then(function(d){chat=d;}).catch(function(){});
 function linhaChat(nome,texto,tipo){
   var box=$('msgs'), perto=box.scrollHeight-box.scrollTop-box.clientHeight<90;
   var d=document.createElement('div');d.className='msg'+(tipo?' '+tipo:'');
@@ -431,13 +433,13 @@ function linhaChat(nome,texto,tipo){
 function minhasChave(){return 'sala90d_minhas_'+estado().dia+(TESTE?'_t':'');}
 function guardarMinha(nome,texto,tipo){try{var a=JSON.parse(ls.get(minhasChave())||'[]');a.push([nome,texto,tipo]);ls.set(minhasChave(),JSON.stringify(a.slice(-40)));}catch(e){}}
 function minhasDeVolta(){try{JSON.parse(ls.get(minhasChave())||'[]').forEach(function(m){linhaChat(m[0],m[1],m[2]);});}catch(e){}}
-var chatCortado=false;
+var chatCortado=false, jaNaTela=false;
 function avancarChat(seg){
   if(!chat.length) return;
   /* quem entra atrasado vê só as últimas 25 mensagens, já no fim da lista (o chat pode carregar depois do vídeo) */
   if(!chatCortado){chatCortado=true;while(chatIdx<chat.length&&chat[chatIdx][0]<=seg)chatIdx++;chatIdx=Math.max(0,chatIdx-25);
     while(chatIdx<chat.length&&chat[chatIdx][0]<=seg){var m0=chat[chatIdx++];linhaChat(m0[1],m0[2],m0[3]?'eq':'');}
-    minhasDeVolta();
+    if(!jaNaTela) minhasDeVolta();
     $('msgs').scrollTop=$('msgs').scrollHeight;return;}
   while(chatIdx<chat.length&&chat[chatIdx][0]<=seg){var m=chat[chatIdx++];linhaChat(m[1],m[2],m[3]?'eq':'');}
 }
