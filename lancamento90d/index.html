@@ -1241,7 +1241,7 @@ html.js.sem-motion .hero .player,html.js.sem-motion .stats{
      que nunca carrega: em todos esses casos a página abre.
      ============================================================ -->
 <style>
-  html.travado body > *:not(.hero):not(.press):not(script):not(style){display:none !important}
+  html.travado body > *:not(.hero):not(.press):not(footer):not(script):not(style){display:none !important}
 </style>
 <script>
 (function(){
@@ -1834,7 +1834,11 @@ html.js.sem-motion .hero .player,html.js.sem-motion .stats{
   <div class="wrap">
     <img class="mark-img" src="assets/logo-90d-novo.webp" alt="Lançamento 90D" width="490" height="125" loading="lazy">
     <span>© The Book Business · Todos os direitos reservados</span>
-    <span class="legal"><a href="https://thebookbusiness.com.br/wp-content/uploads/2026/07/Politica-de-Privacidade_6514.pdf" target="_blank" rel="noopener">Política de privacidade</a> · <a href="https://thebookbusiness.com.br/wp-content/uploads/2026/07/Termos-de-uso_7369.pdf" target="_blank" rel="noopener">Termos de uso</a> · <a href="https://thebookbusiness.com.br/contrato-lancamento-90d" target="_blank" rel="noopener">Contrato</a></span>
+    <span class="legal"><a href="https://thebookbusiness.com.br/wp-content/uploads/2026/07/Politica-de-Privacidade_6514.pdf" target="_blank" rel="noopener">Política de privacidade</a> · <a href="https://thebookbusiness.com.br/wp-content/uploads/2026/07/Termos-de-uso_7369.pdf" target="_blank" rel="noopener">Termos de uso</a> · <a href="https://thebookbusiness.com.br/contrato-lancamento-90d" target="_blank" rel="noopener">Contrato</a> · <a href="https://thebookbusiness.com.br/imprensa/" target="_blank" rel="noopener">Dany na Imprensa</a></span>
+    <!-- IDENTIDADE DA EMPRESA (18/12): razao social, CNPJ, endereco e contato
+         visiveis no rodape. E' o que o revisor do Google Ads procura primeiro
+         (manual do Leo Xerem), e vale igual para o Meta. Nao esconder em PDF. -->
+    <p class="empresa"><span>Book Business Empreendimentos Digitais Ltda</span> · <span>CNPJ 54.432.431/0001-56</span><br><span>Av. Getúlio Vargas, 671, sala 500</span> · <span>Savassi</span> · <span>Belo Horizonte, MG</span> · <span>CEP 30112-021</span><br>Contato: <a href="mailto:contato@thebookbusiness.com.br">contato@thebookbusiness.com.br</a></p>
   </div>
 </footer>
 
@@ -2420,6 +2424,10 @@ footer a{color:rgba(243,240,232,.8) !important}
 /* footer: era marfim-sobre-marfim (eu escureci o texto achando escuro).
    vira carvão, fechando junto com o .final num bloco escuro só. */
 footer{background:#242320 !important}
+footer .empresa{flex-basis:100%;margin:8px 0 0;padding-top:16px;border-top:1px solid rgba(243,240,232,.12);font-size:.74rem;line-height:1.75;text-align:center}
+footer .empresa a{text-decoration:underline;text-underline-offset:2px}
+/* no celular a quebra cai entre os blocos, nunca no meio do CNPJ, do CEP ou de um link */
+footer .empresa span,footer .legal a{white-space:nowrap}
 /* eyebrows das bolhas em dourado um tom mais claro pra passar 4,5:1 */
 .bb-passo .eyebrow{color:#F0C959 !important}
 .bb-passo .eyebrow span{color:rgba(240,201,89,.62) !important}
