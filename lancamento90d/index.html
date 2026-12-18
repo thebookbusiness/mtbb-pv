@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="vt-hl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -411,6 +411,21 @@ p{margin:0 0 1.05em}
     margin-left:-22px;margin-right:-22px;
     border-radius:0;box-shadow:none}
 }
+
+/* 18/12 · HEADLINE NA VTURB (teste de headline A/B da propria VTurb).
+   Com a classe vt-hl no <html>, a manchete e o sub da pagina saem da tela
+   (ficam so para leitor de tela e Google) e quem desenha a manchete e' o
+   player, logo acima do video. A caixa do player vira transparente e de
+   altura livre, senao a manchete cai dentro do fundo grafite e corta o
+   video. min-height reserva o espaco (manchete ~150px + video 9:16) para
+   a pagina nao pular quando o player carrega. Para voltar: tirar vt-hl. */
+html.vt-hl .hero h1,html.vt-hl .hero .sub{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+html.vt-hl .player{margin-top:0;background:transparent;box-shadow:none;border-radius:0;overflow:visible}
+html.vt-hl .player:hover{transform:none;box-shadow:none}
+html.vt-hl .player .slot{aspect-ratio:auto;display:block;min-height:calc(min(818px, 100vh - 230px) + 180px)}
+@media(max-width:600px){html.vt-hl .player .slot{min-height:calc(100vw * 16 / 9 + 200px)}}
+html.vt-hl .player .slot>*{height:auto}
+html.vt-hl .player vturb-smartplayer{height:auto}
 
 /* números */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px;border-top:1px solid var(--border);padding-top:24px}
