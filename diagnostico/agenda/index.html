@@ -115,10 +115,26 @@ h1{font-size:clamp(26px,6.5vw,34px)!important;font-weight:800!important;letter-s
 .vai li b{color:var(--tinta)}
 </style>
 <link rel="stylesheet" href="../marca.css?v=6">
+<style>
+/* 18/12/2026: aluno do Plano Mestre usa esta mesma agenda (uma agenda só com o Diagnóstico); com body.pm a página veste o Plano Mestre */
+body.pm{--laranja:#2f55ff;--creme:#eef2ff;--tinta:#0b1a3a}
+body.pm main .topo.mini{display:none!important}
+body.pm .trilha .agora i{background:#2f55ff}
+body.pm .trilha .feito i{background:#0b1a3a}
+body.pm .barra i{background:#2f55ff}
+body.pm .topo-pm{display:flex}
+.topo-pm{display:none;align-items:center;gap:8px;padding:6px 0 10px;border-bottom:3px solid #0b1a3a;margin:0 0 18px;font-weight:900;font-size:15px;letter-spacing:.04em;color:#0b1a3a}
+.topo-pm em{font-style:normal;color:#8a93a8}
+.topo-pm span{background:#2f55ff;color:#fff;font-size:11px;letter-spacing:.1em;padding:3px 8px}
+body.pm .quando{background:#0b1a3a}
+body.pm .quando small{color:#9fb3ff}
+body.pm .vai li::before{border-color:#2f55ff}
+</style>
 </head>
 <body>
 <main class="wrap">
   <div class="topo mini" aria-label="Diagnóstico do Autor + Plano de Ação AO VIVO"><span class="r">Diagnóstico do Autor</span><span class="p">+</span><span class="c">Plano de Ação</span><span class="tag">AO VIVO</span></div>
+  <div class="topo-pm" aria-label="Plano Mestre 2027">PLANO MESTRE <em>2027</em><span>ALUNO</span></div>
   <div class="barra" aria-hidden="true"><i id="barra" style="width:100%"></i></div>
   <div id="app"><p class="lead">Carregando os horários…</p></div>
 </main>
@@ -133,6 +149,17 @@ const manual=params.get('m')==='1';
 let email='';
 try{ email=sessionStorage.getItem('diag_agenda_email')||''; }catch(e){}
 const app=document.getElementById('app');
+// 18/12: aluno do Plano Mestre (descobre pelo link pessoal; só devolve o produto, nada pessoal)
+let PM=false;
+const SB='https://jsqtpsxpaclslakafmvd.supabase.co', SBK='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpzcXRwc3hwYWNsc2xha2FmbXZkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzUzMTY5NTMsImV4cCI6MjA5MDg5Mjk1M30.6f3CmgozaE3fTORF0SBSeRDzZNZ1E27tcdQ9h6tKLgc';
+async function produto(){
+  if(!/^[0-9a-f-]{36}$/i.test(token)) return;
+  try{ const r=await fetch(SB+'/rest/v1/rpc/diag_agenda_produto',{method:'POST',headers:{apikey:SBK,Authorization:'Bearer '+SBK,'Content-Type':'application/json'},body:JSON.stringify({p_token:token})});
+    PM=(await r.json())==='plano_mestre'; }catch(e){}
+  if(PM){ document.body.classList.add('pm'); document.title='Escolha o horário · Plano Mestre 2027'; const m=document.querySelector('meta[name=theme-color]'); if(m) m.content='#0b1a3a'; }
+}
+const PMQUEST='https://metodo.thebookbusiness.com.br/plano-mestre/questionario/';
+const trilhaPM=a=>`<div class="trilha" aria-label="Seus próximos passos no Plano Mestre"><div class="feito"><i></i>Questionário</div><div class="${a==='agenda'?'agora':'feito'}"><i></i>Agenda</div><div><i></i>Diagnóstico</div><div><i></i>Encontros</div></div>`;
 let dados=null, escolhido=null, trocando=false, mostrarTudo=false, livre=false;
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const TZ='America/Sao_Paulo';
@@ -159,6 +186,7 @@ async function carregar(){
   try{ dados=await api({a:'horarios'}); }catch(e){ app.innerHTML=`<h1>Não consegui carregar a agenda</h1><p class="lead">Confira a sua internet e tente de novo.</p><div class="acoes"><button class="btn" type="button" onclick="location.reload()">Tentar de novo</button></div>${dezza()}`; return; }
   if(!dados.ok){
     if(dados.erro==='nao_achei'){ if(token){ token=''; } return pedeEmail(email?'Não encontrei uma compra do Diagnóstico com esse e-mail. Confira se é o mesmo e-mail da compra.':''); }
+    if(dados.erro==='sem_compra'&&PM){ app.innerHTML=`<h1>Não encontrei a sua aplicação</h1><p class="lead">A agenda do Plano Mestre abre para quem fez a aplicação. Se você usou outro e-mail na aplicação, a Dezza resolve rapidinho.</p>${dezza('Usou outro e-mail?')}`; return; }
     if(dados.erro==='sem_compra'){ app.innerHTML=`<h1>Não encontrei a sua compra</h1><p class="lead">A agenda abre para quem comprou o Diagnóstico AO VIVO. Se você comprou com outro e-mail, a Dezza resolve rapidinho.</p>${dezza('Comprou com outro e-mail?')}`; return; }
     if(dados.erro==='cancelado'){ app.innerHTML=`<h1>Não encontrei uma compra ativa</h1><p class="lead">Essa compra do Diagnóstico não está ativa.</p>${dezza('Acha que isso não está certo?')}`; return; }
     app.innerHTML=`<h1>Não consegui carregar a agenda</h1><p class="lead">Tente de novo daqui a pouco.</p>${dezza()}`; return;
@@ -168,7 +196,7 @@ async function carregar(){
 // 07/12: aluno sem horário que sirva → WhatsApp da Dezza com a mensagem pronta (ela marca pelo "Outro horário" do quadro)
 function pedirOutro(){
   const n=dados&&dados.nome?String(dados.nome).trim():'';
-  const txt=`Oi, Dezza! ${n?'Sou '+n+', comprei':'Comprei'} o Diagnóstico e nenhum horário da agenda serve para mim. Pode marcar outro?`;
+  const txt=PM?`Oi, Dezza! ${n?'Sou '+n+', do Plano Mestre':'Sou do Plano Mestre'} e nenhum horário da agenda serve para o meu Diagnóstico. Pode marcar outro?`:`Oi, Dezza! ${n?'Sou '+n+', comprei':'Comprei'} o Diagnóstico e nenhum horário da agenda serve para mim. Pode marcar outro?`;
   return `<a class="dezza" href="https://wa.me/5581986370023?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener"><span class="dz-av">D</span><span class="dz-tx"><small>Nenhum horário serve?</small><b>Pedir outro horário</b><em>A Dezza marca com você pelo WhatsApp</em></span><span class="dz-seta">→</span></a>`;
 }
 function blocoLivre(){
@@ -185,10 +213,11 @@ function ligaLivre(){
 }
 function render(){
   const d=dados, nome=d.nome?esc(d.nome):'';
+  if(d.feita&&PM){ app.innerHTML=`<h1>O seu Diagnóstico já aconteceu${nome?', '+nome:''}</h1><p class="lead">Agora é seguir a sua trilha. Os próximos passos chegam pelo grupo da turma.</p>${dezza('Alguma dúvida?')}`; return; }
   if(d.feita){ app.innerHTML=`<h1>A sua reunião já aconteceu${nome?', '+nome:''}</h1><p class="lead">O seu Plano de Ação por escrito chega em até 7 dias depois da reunião.</p>${dezza('Alguma dúvida?')}`; return; }
   if(!d.respondeu && !manual){
     app.innerHTML=`<h1>Antes, o questionário${nome?', '+nome:''}</h1><p class="lead">A agenda abre depois que você responde o questionário. É com as suas respostas que o time prepara a reunião.</p>
-    <div class="acoes"><a class="btn" href="${QUEST}${token?'?t='+encodeURIComponent(token):''}">Responder o questionário</a></div>${dezza()}`; return;
+    <div class="acoes"><a class="btn" href="${PM?PMQUEST:QUEST}${token?'?t='+encodeURIComponent(token):''}">Responder o questionário</a></div>${dezza()}`; return;
   }
   let topo='';
   if(d.ja && !trocando){
@@ -200,8 +229,8 @@ function render(){
   if(!slots.length && !manual){ app.innerHTML=`<h1>${trocando?'Trocar o horário':'Escolha o horário'}</h1><p class="lead">Não há horários livres nos próximos dias.</p>${pedirOutro()}`; return; }
   const dias={}; slots.forEach(s=>{ (dias[fChave(s)]=dias[fChave(s)]||[]).push(s); });
   const chaves=Object.keys(dias).sort(); const vis=mostrarTudo?chaves:chaves.slice(0,6);
-  app.innerHTML=`<div class="trilha" aria-label="Etapas do Diagnóstico"><div class="feito"><i></i>Questionário</div><div class="agora"><i></i>Agenda</div><div><i></i>Reunião</div><div><i></i>Plano</div></div><h1>${trocando?'Escolha o novo horário':'Escolha o dia e o horário'}${!trocando&&nome?', '+nome:''}</h1>
-  <p class="lead">A reunião é com o time da Dany, pelo Google Meet. Horários de Brasília.</p>
+  app.innerHTML=`${PM?trilhaPM('agenda'):'<div class="trilha" aria-label="Etapas do Diagnóstico"><div class="feito"><i></i>Questionário</div><div class="agora"><i></i>Agenda</div><div><i></i>Reunião</div><div><i></i>Plano</div></div>'}<h1>${trocando?'Escolha o novo horário':PM?'Escolha o dia do seu Diagnóstico AO VIVO':'Escolha o dia e o horário'}${!trocando&&nome?', '+nome:''}</h1>
+  <p class="lead">${PM?'A reunião é com a Luciana, pelo Google Meet, só você e ela. Horários de Brasília.':'A reunião é com o time da Dany, pelo Google Meet. Horários de Brasília.'}</p>
   ${vis.map(k=>{ const d0=new Date(dias[k][0]); const sem=d0.toLocaleDateString('pt-BR',{weekday:'short',timeZone:TZ}).replace('.',''); const num=d0.toLocaleDateString('pt-BR',{day:'numeric',timeZone:TZ}); const mes=d0.toLocaleDateString('pt-BR',{month:'short',timeZone:TZ}).replace('.','');
     return `<div class="dia"><div class="dt"><small>${esc(sem)}</small><b>${esc(num)}</b><em>${esc(mes)}</em></div><div class="cx"><span>${esc(fDia(dias[k][0]))}</span><div class="horas">${dias[k].map(s=>`<button type="button" data-s="${esc(s)}" aria-pressed="${escolhido===s}">${esc(fHora(s))}</button>`).join('')}</div></div></div>`; }).join('')}
   ${!slots.length?'<p class="lead">Não há horários livres na grade nos próximos dias.</p>':''}
@@ -220,12 +249,26 @@ function render(){
 // 02/12: botão de calendário (Google Agenda) com o horário e o link do Meet
 function calLink(inicio, meet){
   const a=new Date(inicio), b=new Date(a.getTime()+3600000), f=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
-  const det='Diagnóstico do Autor + Plano de Ação AO VIVO, com o time da The Book Business.'+(meet?'\nLink da reunião: '+meet:'');
-  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Diagnóstico AO VIVO')+'&dates='+f(a)+'/'+f(b)+'&details='+encodeURIComponent(det)+(meet?'&location='+encodeURIComponent(meet):'');
+  const det=(PM?'Plano Mestre 2027 · Diagnóstico AO VIVO com a Luciana.':'Diagnóstico do Autor + Plano de Ação AO VIVO, com o time da The Book Business.')+(meet?'\nLink da reunião: '+meet:'');
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(PM?'Plano Mestre · Diagnóstico AO VIVO':'Diagnóstico AO VIVO')+'&dates='+f(a)+'/'+f(b)+'&details='+encodeURIComponent(det)+(meet?'&location='+encodeURIComponent(meet):'');
 }
 // 02/12: tela de obrigado clara ("tem que ser uma tela de obrigado, cheguei, pode fechar")
 function obrigado(nome, inicio, meet, voltou){
   const okMeet = meet && /^https:\/\/meet\.google\.com\//.test(meet);
+  if(PM) return `<div class="obg">${trilhaPM('feito')}<div class="selo" aria-hidden="true" style="background:#0b1a3a">✓</div>
+    <h1>${voltou?'Seu Diagnóstico está marcado':'Diagnóstico marcado'}${nome?', '+esc(nome):''}!</h1>
+    <p class="lead">A Luciana já tem as suas respostas e vai chegar na reunião conhecendo você e o seu livro.</p>
+    <div class="quando"><small>Seu Diagnóstico AO VIVO</small><b>${esc(fDia(inicio))}</b><b class="h">às ${esc(fHora(inicio))} <span>(horário de Brasília)</span></b>
+      <a class="cal" href="${calLink(inicio, okMeet?meet:'')}" target="_blank" rel="noopener">Adicionar ao meu calendário</a>
+      ${okMeet?`<a class="meet" href="${esc(meet)}" target="_blank" rel="noopener">Link da reunião: ${esc(meet.replace('https://',''))}</a>`:''}</div>
+    <div class="fechar"><b>Pronto. Você já pode fechar esta página.</b><span>O convite com o link do Google Meet chega no seu e-mail.</span></div>
+    <ul class="vai">
+      <li><b>No dia</b>: é só entrar pelo link, no horário.</li>
+      <li><b>Na reunião</b>: você sai com a sua trilha: o que fazer primeiro e o que pode esperar.</li>
+      <li><b>Depois</b>: os Encontros AO VIVO em grupo, com a turma.</li>
+    </ul>
+    ${voltou?'<div class="acoes"><button class="btn2" type="button" id="trocar">Preciso trocar o horário</button></div>':''}
+    ${dezza(voltou?'Alguma dúvida?':'Precisa trocar o horário?')}</div>`;
   return `<div class="obg"><div class="selo" aria-hidden="true">✓</div>
     <h1>${voltou?'Sua reunião está marcada':'Tudo certo'}${nome?', '+esc(nome):''}!</h1>
     <p class="lead">${voltou?'Está tudo certo com o seu horário.':'A sua reunião do Diagnóstico AO VIVO está marcada.'}</p>
@@ -257,7 +300,7 @@ async function marcar(){
   ok.disabled=false; ok.textContent='Tentar de novo';
   const a=document.createElement('div'); a.className='aviso'; a.textContent='Não consegui marcar agora. Tente de novo ou fale com a Dezza.'; app.insertBefore(a, app.firstChild.nextSibling);
 }
-if(token||email) carregar(); else pedeEmail('');
+if(token||email) produto().then(carregar); else pedeEmail('');
 })();
 </script>
 </body>
