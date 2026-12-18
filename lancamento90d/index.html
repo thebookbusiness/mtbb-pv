@@ -2,6 +2,8 @@
 <html lang="pt-BR" class="vt-hl">
 <head>
 <meta charset="UTF-8">
+<script>/* origem Google: liga o rodapé com a identidade da empresa (ver CSS html.g) */
+(function(){try{var q=location.search,k='l90d_g';if(/[?&](utm_source=google|gclid=|gbraid=|wbraid=)/i.test(q))sessionStorage.setItem(k,'1');if(sessionStorage.getItem(k)==='1')document.documentElement.classList.add('g')}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/webp" href="favicon.webp">
 
@@ -1257,6 +1259,7 @@ html.js.sem-motion .hero .player,html.js.sem-motion .stats{
      ============================================================ -->
 <style>
   html.travado body > *:not(.hero):not(.press):not(footer):not(script):not(style){display:none !important}
+  html.travado:not(.g) body > footer{display:none !important}
 </style>
 <script>
 (function(){
@@ -1849,7 +1852,7 @@ html.js.sem-motion .hero .player,html.js.sem-motion .stats{
   <div class="wrap">
     <img class="mark-img" src="assets/logo-90d-novo.webp" alt="Lançamento 90D" width="490" height="125" loading="lazy">
     <span>© The Book Business · Todos os direitos reservados</span>
-    <span class="legal"><a href="https://thebookbusiness.com.br/wp-content/uploads/2026/07/Politica-de-Privacidade_6514.pdf" target="_blank" rel="noopener">Política de privacidade</a> · <a href="https://thebookbusiness.com.br/wp-content/uploads/2026/07/Termos-de-uso_7369.pdf" target="_blank" rel="noopener">Termos de uso</a> · <a href="https://thebookbusiness.com.br/contrato-lancamento-90d" target="_blank" rel="noopener">Contrato</a> · <a href="https://thebookbusiness.com.br/imprensa/" target="_blank" rel="noopener">Dany na Imprensa</a></span>
+    <span class="legal"><a href="https://thebookbusiness.com.br/wp-content/uploads/2026/07/Politica-de-Privacidade_6514.pdf" target="_blank" rel="noopener">Política de privacidade</a> · <a href="https://thebookbusiness.com.br/wp-content/uploads/2026/07/Termos-de-uso_7369.pdf" target="_blank" rel="noopener">Termos de uso</a> · <a href="https://thebookbusiness.com.br/contrato-lancamento-90d" target="_blank" rel="noopener">Contrato</a><span class="so-g"> · <a href="https://thebookbusiness.com.br/imprensa/" target="_blank" rel="noopener">Dany na Imprensa</a></span></span>
     <!-- IDENTIDADE DA EMPRESA (18/12): razao social, CNPJ, endereco e contato
          visiveis no rodape. E' o que o revisor do Google Ads procura primeiro
          (manual do Leo Xerem), e vale igual para o Meta. Nao esconder em PDF. -->
@@ -2439,6 +2442,11 @@ footer a{color:rgba(243,240,232,.8) !important}
 /* footer: era marfim-sobre-marfim (eu escureci o texto achando escuro).
    vira carvão, fechando junto com o .final num bloco escuro só. */
 footer{background:#242320 !important}
+/* 18/12 (cliente): o rodapé com CNPJ/endereço e o link da Imprensa são só
+   para quem vem do Google (revisor e anúncio de busca). Quem vem do Meta vê o
+   rodapé como era antes, e preso na trava do vídeo. Classe g no <html> vem do
+   script do topo (utm_source=google*, gclid, gbraid, wbraid). */
+html:not(.g) footer .empresa,html:not(.g) footer .so-g{display:none}
 footer .empresa{flex-basis:100%;margin:8px 0 0;padding-top:16px;border-top:1px solid rgba(243,240,232,.12);font-size:.74rem;line-height:1.75;text-align:center}
 footer .empresa a{text-decoration:underline;text-underline-offset:2px}
 /* no celular a quebra cai entre os blocos, nunca no meio do CNPJ, do CEP ou de um link */
