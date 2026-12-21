@@ -628,9 +628,9 @@ function carregar(){
 }
 var API = 'https://jsqtpsxpaclslakafmvd.supabase.co/functions/v1/l90d-plano';
 var SESSAO = 'plano90d.sessao';
-var SESSAO_ATE = 'plano90d.sessao_ate';     // cliente 08/10: "2h, depois logoff"
+var SESSAO_ATE = 'plano90d.sessao_ate';     // 21/12: login vale 90 dias no aparelho (antes 2h, de 08/10)
 var PENDENTE = 'plano90d.pendente';         // marcou algo e a sessão acabou antes de salvar: sobe no próximo login
-var DUAS_HORAS = 2 * 3600 * 1000, timerLogoff = null;
+var DURACAO_SESSAO = 90 * 24 * 3600 * 1000, timerLogoff = null;
 var token = null, timerSalvar = null, pendente = false;
 function api(corpo){
   return fetch(API, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(corpo)})
@@ -1146,7 +1146,7 @@ var MSG = {
   sem_acesso:'Esta compra não está mais ativa. Se acha que é um engano, fale com o suporte.',
   bloqueado:'Muitas tentativas seguidas. Espere 15 minutos e tente de novo.',
   servidor:'Não conseguimos conferir agora. Tente de novo em instantes.',
-  sessao:'Por segurança, a sessão termina depois de 2 horas. Entre de novo com o seu e-mail: o seu progresso está salvo.'
+  sessao:'A sua sessão terminou. Entre de novo com o seu e-mail: o seu progresso está salvo.'
 };
 function mostrarEntrar(msg){
   if(FIM_TOUR) FIM_TOUR();   // sessão acabou ou saiu no meio do tutorial: ele não fica por cima do login
@@ -1299,7 +1299,7 @@ document.getElementById('formEntrar').addEventListener('submit', function(ev){
   bt.disabled = true; bt.textContent = 'Conferindo…';
   api({acao:'entrar', email:email}).then(function(d){
     bt.disabled = false; bt.textContent = 'Entrar';
-    if(d && d.ok){ token = d.token; try{ localStorage.setItem(SESSAO, token); localStorage.setItem(SESSAO_ATE, String(Date.now() + DUAS_HORAS)); }catch(e){} abrirPlano(); }
+    if(d && d.ok){ token = d.token; try{ localStorage.setItem(SESSAO, token); localStorage.setItem(SESSAO_ATE, String(Date.now() + DURACAO_SESSAO)); }catch(e){} abrirPlano(); }
     else mostrarEntrar(MSG[d && d.erro] || MSG.servidor);
   }).catch(function(){ bt.disabled = false; bt.textContent = 'Entrar'; mostrarEntrar(MSG.servidor); });
 });
