@@ -22,8 +22,8 @@ body{margin:0;background:var(--branco);color:var(--tinta);font-family:Montserrat
 .topo img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:50% 20%;background:var(--creme);flex:none}
 .topo small{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-50)}
 .topo b{font-size:15px;font-weight:700}
-.barra{height:3px;background:var(--tinta-12);margin:0 0 28px}
-.barra i{display:block;height:3px;background:var(--tinta);width:0;transition:width .3s}
+.barra{height:6px;border-radius:99px;overflow:hidden;background:var(--tinta-12);margin:0 0 28px}
+.barra i{display:block;height:6px;border-radius:99px;background:var(--tinta);width:0;transition:width .3s}
 h1{font-size:clamp(30px,7vw,44px);font-weight:900;letter-spacing:-.05em;line-height:.95;text-transform:uppercase;margin:0 0 18px}
 h2{font-size:clamp(24px,5.6vw,32px);font-weight:900;letter-spacing:-.045em;line-height:1;text-transform:uppercase;margin:0 0 8px}
 .etapa-n{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-50);margin-bottom:10px}
@@ -92,7 +92,11 @@ textarea{min-height:110px;resize:vertical}
 .opz button .k{flex:none;width:26px;height:26px;display:grid;place-items:center;border:1.5px solid var(--tinta-50);font-size:12px;font-weight:800;color:var(--tinta-72);background:var(--branco)}
 .opz button[aria-pressed=true]{background:var(--tinta);color:var(--branco);border-color:var(--tinta)}
 .opz button[aria-pressed=true] .k{background:var(--laranja);border-color:var(--laranja);color:var(--tinta)}
-.opz.varias button .k{border-radius:4px}
+.opz.varias button .k{border-radius:6px;font-size:0;color:transparent}
+.opz.varias button[aria-pressed=true]{background:var(--creme)!important;color:var(--tinta)!important;border-color:var(--navy)!important}
+.opz.varias button[aria-pressed=true] .k{background:var(--navy)!important;border-color:var(--navy)!important}
+.opz.varias button[aria-pressed=true] .k::after{content:'✓';font-size:16px;font-weight:900;color:#fff}
+.opz.varias button[aria-pressed=true] .od{color:var(--tinta-72)}
 .esc2{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
 .esc2 button{font:inherit;font-weight:800;font-size:17px;padding:16px 0;background:var(--creme);border:2px solid transparent;color:var(--tinta);cursor:pointer;transition:background .15s}
 .esc2 button:hover{border-color:var(--tinta-12)}
@@ -314,7 +318,7 @@ textarea{min-height:110px;resize:vertical}
   <div class="topo mini" aria-label="Plano Mestre 2027, questionário"><span class="r">Plano Mestre</span><span class="p">2027</span><span class="tag">ALUNO</span></div>
   <div class="barra" aria-hidden="true"><i id="barra"></i></div>
   <div id="app"><p class="lead">Carregando…</p></div>
-  <p class="versao">versão 18/12</p>
+  <p class="versao">versão 21/12</p>
 </main>
 <script>
 (function(){
@@ -346,7 +350,7 @@ const ETAPAS=[
   {id:'por_que_existir',p:'Por que esse livro precisa existir?',d:'O que ele faz por quem lê.',tipo:'longa',ob:1},
   {id:'objetivos',p:'E o que você quer que o livro faça por você?',d:'Marque até 3.',tipo:'varias',max:3,ob:1,ops:['Vender exemplares','Me dar autoridade profissional','Abrir portas para palestras e eventos','Gerar clientes para meu negócio','Virar base para cursos ou outros produtos','Iniciar ou consolidar uma carreira de escritor','Deixar um legado pessoal','Outro']},
   {id:'objetivos_outro',p:'Qual é o outro?',tipo:'curta',ob:1,se:R=>Array.isArray(R.objetivos)&&R.objetivos.includes('Outro')},
-  {id:'valeu_a_pena',p:'Daqui a 12 meses, o que faria você dizer "valeu a pena"?',d:'Seja concreto: um número, um evento, uma oportunidade.',tipo:'longa',ob:1}
+  {id:'valeu_a_pena',p:'Ao fim dos 6 meses do Plano Mestre, o que faria você dizer "valeu a pena"?',d:'Seja concreto: um número, um evento, uma oportunidade.',tipo:'longa',ob:1}
  ]},
  {titulo:'O texto',lead:'',qs:[
   {id:'quem_leu',p:'Quem já leu o seu livro?',d:'Marque tudo que for verdade.',tipo:'varias',ob:1,so:['Ninguém ainda'],ops:['Ninguém ainda','Amigos e família','Leitores beta','Leitor crítico profissional','Editor']},
@@ -387,7 +391,7 @@ const ETAPAS=[
   {id:'metodo',p:'Você já assistiu ao Método The Book Business?',tipo:'uma',ob:1,ops:['Sim, completo','Em parte','Ainda não']},
   {id:'metodo_modulos',p:'Quais módulos você já assistiu?',tipo:'longa',ob:1,se:R=>R.metodo==='Em parte'},
   {id:'tempo',p:'De verdade: quantas horas por semana você consegue dedicar à divulgação do livro?',d:'Assim o seu plano cabe na sua rotina.',tipo:'uma',ob:1,ops:['Menos de 1h','1h a 3h','3h a 6h','Mais de 6h','Tenho tempo, o que me falta é direção']},
-  {id:'investimento',p:'Quanto você está disposto a investir para o seu livro ser lido nos próximos 12 meses?',tipo:'uma',ob:1,ops:['Até R$ 1.000','R$ 1.000 a R$ 3.000','R$ 3.000 a R$ 7.000','R$ 7.000 a R$ 15.000','Acima de R$ 15.000','Ainda não tenho ideia, preciso entender as ordens de grandeza']}
+  {id:'investimento',p:'Quanto você está disposto a investir para o seu livro ser lido nos próximos 12 meses?',d:'Pense no que você investiria na produção editorial, na publicação e na divulgação do livro: revisão, capa, impressão, distribuição, anúncios.',tipo:'uma',ob:1,ops:['Até R$ 1.000','R$ 1.000 a R$ 3.000','R$ 3.000 a R$ 7.000','R$ 7.000 a R$ 15.000','Acima de R$ 15.000','Ainda não tenho ideia, preciso entender as ordens de grandeza']}
  ]},
  {titulo:'Para fechar',lead:'',qs:[
   {id:'pergunta_unica',p:'Se você pudesse sair da reunião com a resposta para uma única pergunta, qual seria?',tipo:'longa',ob:1},
@@ -508,7 +512,7 @@ function render(dir){
   const corpo=unica
     ? `${unica.tipo==='nota'?'<p class="pede">Que nota de 1 a 10 você dá para:</p>':''}<h2 class="perg">${esc(unica.p)}${unica.ob?'':' <span class="ob">(opcional)</span>'}</h2>${unica.d?`<p class="d">${esc(unica.d)}</p>`:''}${PRE[unica.id]?`<p class="aj">↺ <span>${esc(PRE[unica.id])}</span></p>`:''}${campo(unica,true)}`
     : `<h2 class="perg">${nome?esc(nome)+', vamos':'Vamos'} começar pelos seus dados</h2><p class="d">Use os mesmos da sua inscrição no Plano Mestre. É por eles que a gente encontra você.</p><div class="grupo">${T.qs.map(q=>`<div class="fld" data-f="${q.id}"><label for="q_${q.id}">${q.id==='nome'?'Nome completo':q.id==='email'?'E-mail':'WhatsApp com DDD'}</label>${campo(q)}${q.id==='email'?'<p class="aj">⚠️ <span>Use <b>o mesmo e-mail da sua inscrição</b> no Plano Mestre.</span></p>':''}<p class="ms">${q.id==='nome'?'Escreva o seu nome completo.':q.id==='email'?'Confira o e-mail.':'Confira o número com DDD.'}</p></div>`).join('')}</div>`;
-  app.innerHTML=`<div class="nav"><button type="button" id="voltar" ${proxima(tela,-1)<0?'hidden':''}>← Voltar</button><span class="cont">Parte ${T.ei+1} de ${ETAPAS.length}</span></div>
+  app.innerHTML=`<div class="nav"><button type="button" id="voltar" ${proxima(tela,-1)<0?'hidden':''}>← Voltar</button></div>
     <div class="tela${dir<0?' volta':''}"><div class="kick">${esc(e.titulo)}</div>
     ${T.lead?`<div class="lead-box">${esc(T.lead)}</div>`:''}${corpo}
     <div class="erro-msg" id="erro" role="alert"></div>
