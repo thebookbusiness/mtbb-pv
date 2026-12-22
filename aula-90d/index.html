@@ -484,6 +484,17 @@ function minhasChave(){return 'sala90d_minhas_'+estado().dia+(TESTE?'_t':'');}
 function guardarMinha(nome,texto,tipo){try{var a=JSON.parse(ls.get(minhasChave())||'[]');a.push([nome,texto,tipo]);ls.set(minhasChave(),JSON.stringify(a.slice(-40)));}catch(e){}}
 function minhasDeVolta(){try{JSON.parse(ls.get(minhasChave())||'[]').forEach(function(m){linhaChat(m[0],m[1],m[2]);});}catch(e){}}
 var chatCortado=false;
+/* 22/12: perguntas desta pessoa que ainda não viram resposta. Antes a resposta só existia no temporizador da página: se ela
+   recarregasse em até 60 s, sumia. Agora fica anotado no aparelho e a busca de 15 em 15 s (lerEquipe) traz do servidor. */
+var pendentes=[];
+function pendChave(){return 'sala90d_pend_'+estado().dia+(TESTE?'_t':'');}
+function salvarPend(){pendentes=pendentes.slice(-5);ls.set(pendChave(),JSON.stringify(pendentes));}
+function tirarPend(p){var i=pendentes.indexOf(p);if(i<0)return false;pendentes.splice(i,1);salvarPend();return true;}
+function mostrarResposta(tx){linhaChat('Equipe The Book Business',tx,'eq');guardarMinha('Equipe The Book Business',tx,'eq');}
+try{pendentes=JSON.parse(ls.get(pendChave())||'[]').map(function(p){p.volta=1;return p;});}catch(e){pendentes=[];}
+function pendParaBuscar(){var n=Date.now();
+  pendentes.slice().forEach(function(p){if(n-p.q>6e5)tirarPend(p);});   /* 10 min sem resposta: é comentário que não recebe resposta */
+  return pendentes.filter(function(p){return n-p.q>(p.volta?30e3:75e3);});}
 function travarChat(sim){$('fChat').style.display=sim?'none':'';$('chatAbre').hidden=!sim;$('chatAbre').textContent=fase==='aula'?'O chat abre em instantes.':'O chat abre assim que a aula começar.';}
 function avancarChat(seg){
   if(!chat.length||seg<ABRE) return;
@@ -502,14 +513,14 @@ $('fChat').addEventListener('submit',function(ev){
   /* 07/12: quando a assistente não sabe, ela não responde (sem "digitando" que some sem resposta).
      Atraso humano (cliente 07/12): a resposta aparece de 25 a 60 s depois da pergunta, conforme o tamanho,
      com "digitando…" só nos últimos segundos. */
-  var t0=Date.now();
+  var t0=Date.now(), pd={t:v.slice(0,500),q:t0};pendentes.push(pd);salvarPend();
   enviar('mensagem',{texto:v,espera:fase==='espera'?1:0}).then(function(r){
     if(!(r&&r.resposta)) return;
     var resp=r.resposta, alvo=Math.min(60e3,25e3+resp.length*150), dig=null;
     var falta=Math.max(0,alvo-(Date.now()-t0)), digEm=Math.max(0,falta-Math.min(8e3,3e3+resp.length*25));
     if(Q.get('rapido')==='1'&&TESTE){falta=1500;digEm=200;}   /* só para ensaio: ?teste=1&rapido=1 */
-    setTimeout(function(){dig=linhaChat('Equipe The Book Business','digitando…','eq dig');},digEm);
-    setTimeout(function(){if(dig)dig.remove();linhaChat('Equipe The Book Business',resp,'eq');guardarMinha('Equipe The Book Business',resp,'eq');},falta);
+    setTimeout(function(){if(pendentes.indexOf(pd)>=0)dig=linhaChat('Equipe The Book Business','digitando…','eq dig');},digEm);
+    setTimeout(function(){if(dig)dig.remove();if(tirarPend(pd))mostrarResposta(resp);},falta);
   });
 });
 
@@ -517,7 +528,10 @@ $('fChat').addEventListener('submit',function(ev){
 var eqVistas={}, eqNos={}, pollEquipe=null;
 function lerEquipe(){
   if(!eu||fase!=='aula'||!chatCortado) return;
-  enviar('novas').then(function(r){
+  var pb=pendParaBuscar();
+  enviar('novas',pb.length?{pend:pb.map(function(p){return p.t;})}:null).then(function(r){
+    if(r&&r.respostas) r.respostas.forEach(function(x){
+      pb.filter(function(p){return p.t===x.texto;}).map(tirarPend).some(Boolean)&&mostrarResposta(x.resposta);});
     if(!r||!r.equipe) return; var vivas={}, fix=null;
     r.equipe.forEach(function(m){ vivas[m.id]=1; if(m.fixada) fix=m;
       if(eqVistas[m.id]||m.fixada) return; eqVistas[m.id]=1;
